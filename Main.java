@@ -8,6 +8,11 @@ public class Main extends Activity {
     private WebView book;
     public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            android.view.WindowManager.LayoutParams p = getWindow().getAttributes();
+            p.layoutInDisplayCutoutMode = 1;
+            getWindow().setAttributes(p);
+        }
         book = new WebView(this);
         book.getSettings().setJavaScriptEnabled(true);
         book.getSettings().setDomStorageEnabled(true);
@@ -21,7 +26,7 @@ public class Main extends Activity {
         if(focus) getWindow().getDecorView().setSystemUiVisibility(5894);
     }
     public void onBackPressed(){
-        book.evaluateJavascript("if(veil.innerHTML){closePop()}else{settings()}",null);
+        book.evaluateJavascript("if(veil.innerHTML){closePop()}else if (document.body.classList.contains('full')) {expand(false)} else {settings()}",null);
     }
     public void onPause(){book.evaluateJavascript("music.pause()", null);super.onPause();}
 }
