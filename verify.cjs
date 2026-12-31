@@ -11,6 +11,6 @@ g.rules=[[2,0],[3,1]];assert.equal(db.filter(x=>!out(x)).length,4);g.rules.shift
 ask(1)
 while(hints()){let a=hints();arrive(a[1]);assert(story.innerHTML.includes('read('+a[0]+')'));read(a[0])}
 assert.equal(db.filter(x=>x.d===0&&x.r===1&&x.band===2).length,1)
-accuse(1);why.selectedIndex=0;judge(1);assert.equal(g.step,8);why.selectedIndex=1;judge(1);assert.equal(g.step,9);for(let i=10;i<=15;i++)step(i)
+compare(1,6);compare(7,8);assert.equal(g.facts.length,2);accuse(1);why.selectedIndex=0;judge(1);assert.equal(g.step,8);why.selectedIndex=1;judge(1);assert.equal(g.step,9);for(let i=10;i<=15;i++)step(i)
 console.log("Pass")
 `,obj)
