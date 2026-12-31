@@ -12,9 +12,12 @@ with sync_playwright() as pw:
   p.wait_for_timeout(1750);p.screenshot(path='/tmp/home%d.png'%w)
   def click(t):p.get_by_text(t,exact=True).first.click()
   click('Начать расследование')
+  click('Расспросить извозчика');click('Вернуться');click('Скрыть текст');click('Вернуть текст')
   for i in range(8):p.locator('main button').first.click()
+  click('Крупнее');assert p.locator('.press section').count()>=4
   click('Отправиться на бал')
   for i in range(10):p.locator('main button').first.click()
+  E('map()');click('Училище');click('Сразу на место');assert E('g.place===3');E('arrive(1)')
   E('book()');print(E('pages.children.length'))
   E('g.rules=[[2,0],[3,1]];book()');assert E('db.filter(x=>!out(x)).length')==4
   E('g.rules.shift();save()');p.reload();assert E('out(db.find(x=>x.d>0&&x.r===0))')
