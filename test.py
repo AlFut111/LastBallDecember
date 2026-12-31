@@ -12,9 +12,9 @@ with sync_playwright() as pw:
   p.wait_for_timeout(1750);p.screenshot(path='/tmp/home%d.png'%w)
   def click(t):p.get_by_text(t,exact=True).first.click()
   click('Начать расследование')
-  for i in range(4):p.locator('main button').first.click()
+  for i in range(8):p.locator('main button').first.click()
   click('Отправиться на бал')
-  for i in range(3):p.locator('main button').first.click()
+  for i in range(10):p.locator('main button').first.click()
   E('book()');print(E('pages.children.length'))
   E('g.rules=[[2,0],[3,1]];book()');assert E('db.filter(x=>!out(x)).length')==4
   E('g.rules.shift();save()');p.reload();assert E('out(db.find(x=>x.d>0&&x.r===0))')
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
    try:p.locator('main button[onclick="read('+str(E('hints()[0]'))+')"]').click()
    except:print(E('hints()'),errors);raise
    E('closePop()')
-  E('accuse(1)');click('Предъявить доводы');assert E('g.step===8')
+  E('compare(1,6);compare(7,8);accuse(1)');p.check('input[value="9"]');p.check('input[value="11"]');p.check('input[value="15"]');click('Предъявить доводы');assert E('g.step===8')
   E('accuse(1)');p.select_option('#why',index=1)
   for i in [9,15,11]:p.check('input[value="%s"]'%i)
   click('Предъявить доводы')
