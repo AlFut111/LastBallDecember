@@ -7,9 +7,12 @@ JAR=$(find "$ANDROID_HOME/platforms" -name android.jar |sort -V|tail -1)
 mkdir -p tmp/classes tmp/dex
 for f in media/*.txt;do base64 -d "$f" > "assets/$(basename "$f" .txt)"; done
 sha256sum -c checksums
+mkdir -p res/drawable-nodpi
+mv assets/lantern.png res/drawable-nodpi/
+aapt2 compile --dir res -o tmp/res.zip
 javac -source 8 -target 8 -classpath "$JAR" -d tmp/classes Main.java
 timeout 50s d8 --min-api 24 --lib "$JAR" --output tmp/dex tmp/classes/ru/december/lastball/Main.class
-timeout 25s aapt2 link -I "$JAR" --manifest AndroidManifest.xml -A assets -o tmp/app.apk
+timeout 25s aapt2 link -I "$JAR" --manifest AndroidManifest.xml -A assets tmp/res.zip -o tmp/app.apk
 (cd tmp/dex && zip ../app.apk classes.dex)
 zipalign -f 4 tmp/app.apk tmp/aligned.apk
 keytool -genkeypair -noprompt -storetype PKCS12 -keypass android -keystore tmp/test.p12 -alias ball -storepass android -keyalg RSA -validity 10000 -dname CN=December
