@@ -1,9 +1,10 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert')
 let html=fs.readFileSync('assets/index.html','utf8')
+const scripts=[...html.matchAll(/<script src="([a-z]+\.js)"><\/script>/g)].map(([,p])=>fs.readFileSync('assets/'+p,'utf8'))
 let el=()=>({style:{},parentNode:{},volume:0,innerHTML:'',insertAdjacentHTML(_,s){this.innerHTML+=s},querySelectorAll(){return [11,9,15].map(value=>({value}))}})
 let obj={assert,console,document:{body:el(),getElementById(s){return obj[s]??=el()},addEventListener(){}},innerWidth:850,innerHeight:390,setInterval(){},clearTimeout(){},localStorage:{getItem(k){return this[k]},setItem(k,v){this[k]=v}}}
 for(let n of 'story nav veil music art face why'.split(' '))obj[n]=el()
-vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
+vm.runInNewContext((scripts.length?scripts.join('\n'):html.split('<script>')[1].split('</script>')[0])+`
 console.log(new Set(db.map(x=>x.name)).size)
 for(let i=1;i<=7;i++)step(i)
 gain(0);step(8);book();assert.equal($('pages').innerHTML.split('</button>').length,81)
