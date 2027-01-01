@@ -23,7 +23,7 @@ with sync_playwright() as pw:
   print(w,E('new Set(db.map(x=>x.name)).size'),errors,flush=True)
   snap('home')
   p.fill('#player','Александр')
-  click('Начать расследование');snap('road');first();click('Сложить письмо и обдумать поручение');snap('pan')
+  click('Начать расследование');snap('road');first();snap('letter');click('Сложить письмо и обдумать поручение');snap('pan')
   r=p.locator('#view').bounding_box();x=r['x']+.82*r['width'];y=r['y']+.4*r['height']
   p.mouse.move(x,y);p.mouse.down();p.mouse.move(x-r['width']*.52,y,steps=6);p.mouse.up()
   p.wait_for_function('camera.pan>60')
@@ -34,26 +34,38 @@ with sync_playwright() as pw:
   goto(7);goto(8);snap('smile');goto(9);snap('conversation')
   E('g.scale=1.45;apply()')
   goto(10 if w==850 else 11)
-  E('g.scale=1;apply()')
+  E('g.scale=1;apply()');snap('choice')
   goto(12);first();p.locator('#veil button.line').first.click();click('Заложить страницу Климова');assert E('g.pins.includes(0)')
-  goto(14);first();click('Крупнее');assert p.locator('.press section').count()>=4
+  goto(14);first();snap('press');click('Крупнее');assert p.locator('.press section').count()>=4
   click('К плану города');click('Площадь');snap('square')
   def touchSpot(index):
    p.wait_for_function('camera && camera.geo && Math.abs(camera.pan-camera.to)<1')
    x,y=E("()=>{let r=view.getBoundingClientRect(),o=visible().find(a=>a.i==="+str(index)+");return [r.left+o.x,r.top+o.y]}")
    p.touchscreen.tap(x,y)
+  assert E('!g.voices[1]&&!g.voices[2]')
+  if w==850:
+   click('Портфель');click('Настройки и сохранения');click('Скрыть метки на рисунке');click('×');assert E("g.hidden")
   touchSpot(1);assert E("shot.play.id===0");click('Крутануть волчок');snap('toy')
-  assert E('g.fun[0]===1')
+  assert E('g.fun[0]===1 && !g.voices[20007]')
+  if w==850:
+   click('Портфель');click('Настройки и сохранения');click('Показать метки на рисунке');click('×');assert E("!g.hidden")
   click('Вернуться на площадь');click('Заглянуть на каток');click('Бросить снежок');click('Вернуться на площадь')
   click('Повесить игрушку на ёлку');click('Повесить игрушку');click('Вернуться на площадь')
   assert E('g.fun.join(",")==="1,1,1"')
   first();click('Бал');goto(17);snap('dance');goto(18)
+  snap('fund')
   for i in [3,0,2,1]:
    p.locator('main button[onclick="meet('+str(i)+')"]').click();first()
   assert E('g.checked.length===4')
   for i in [19,20,21,23,24,25,26,27,28]:goto(i)
   first();click('Убрать в папку')
   snap('study')
+  assert E('g.marks[0].n==="Проверить при встрече"')
+  p.locator('main button.voice').first.click()
+  p.locator('summary').filter(has_text="Выбрать материалы").click()
+  p.locator('details[open] button.line').first.click()
+  assert E('g.marks[6].e.includes(0)')
+  click('×')
   click('Совет');click('Послать записку');click('Ещё совет');click('Ещё совет');click('×')
   click('Книга');click('Все 20 000 записей');assert E('pages.children.length') in [80,120]
   p.fill('#query','Алешка');assert E("pages.textContent.includes('Алёшка')");click('×')
