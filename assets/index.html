@@ -57,9 +57,17 @@ nav button,#focus button,#backtxt{box-shadow:none;background:transparent;color:v
 @media(max-width:670px){#head nav{font-size:12px;gap:0}#head>small{font-size:9px}#focus{gap:0}}
 @media(orientation:portrait){#base[data-home=yes] main{inset:43% 0 0;text-align:center;padding:1em}#base[data-home=yes] #view{inset:0 0 57%}main h1{font-size:11vw}[data-side=B] main{top:51%}[data-side=B] #view{bottom:49%}#head{height:68px;flex-direction:column;justify-content:center;gap:0}#head>small{font-size:10px}#base{top:68px}.map{height:53vh}.map button{font-size:12px}.columns{columns:1}}
 
+#more{position:absolute;bottom:1.6vh;right:var(--inset);padding:0 .2em;color:#784427;background:transparent;border:0;font:700 19px/1.1 Georgia;z-index:2}
+[data-side=L] #more{right:64%}[data-side=C] #more{right:33%}
+.full #more{display:none}
+main{padding-bottom:1.6em}
+[data-side=B] main{padding-right:7vw}
+#grain{opacity:.058}
+#head nav button{min-height:36px}
+
 </style><svg width="0" height="0" style="position:absolute"><defs><filter id="etch" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 4 -1 0 -1 0" divisor="1" bias=".87" preserveAlpha="true"/><feColorMatrix values="1 0 0 0 .07  0 1 0 0 .03  0 0 1 0 -.06  0 0 0 1 0"/></filter></defs></svg>
 <div id="grain"></div><div id="head"><small id="loc"></small><nav id="nav"></nav></div>
-<div id="base"><div id="view"><canvas id="ink"></canvas><canvas id="wash"></canvas><canvas id="life"></canvas><div id="focus"><button aria-label="Влево" id="prev" class="arrow" onclick="browse(-1)">‹</button><button id="action" onclick="chooseView()"></button><button aria-label="Вправо" id="next" class="arrow" onclick="browse(1)">›</button></div></div><main id="story"></main></div>
+<div id="base"><div id="view"><canvas id="ink"></canvas><canvas id="wash"></canvas><canvas id="life"></canvas><div id="focus"><button aria-label="Влево" id="prev" class="arrow" onclick="browse(-1)">‹</button><button id="action" onclick="chooseView()"></button><button aria-label="Вправо" id="next" class="arrow" onclick="browse(1)">›</button></div></div><main id="story"></main><button hidden id="more" aria-label="Читать ниже" onclick="story.scrollBy({top:story.clientHeight*.75,behavior:g.slow?'instant':'smooth'})">↓</button></div>
 <button id="backtxt" onclick="expand(false)">Вернуть текст</button><div id="veil"></div><audio id="music" src="music.mp3" loop></audio>
 
 <script>
@@ -102,7 +110,8 @@ function initArt(){
  let full=document.body.classList.contains('full'),{key,x,side}=shot,layout=full?'F':side
  let split=layout==='C',keys=split||!g.step?[key]:[key,neighbour[key]],ratio=Math.min(1.6,devicePixelRatio,1600/w)
  let ph=h-(split||!g.step?0:38)
- let unit=split?w:!g.step?Math.max(w,h*1.77):Math.max(w*.83,ph*1.86)
+ let unit=split?w:!g.step?Math.max(w,h*1.77):Math.max(w*.54,ph*1.86)
+ if(layout==='B'&&unit<w*.67&&keys.length===2)keys.push(key==='square'?'street':key==='street'?'town':key==='ball'?'desk':key==='salon'?'doctor':'town')
  let offset=camera?.key===key?(camera.pan+camera.w/2)/camera.unit:null
  camera=null;drag=null
  Promise.all(keys.map(id=>{
@@ -159,14 +168,14 @@ function paint(t){
  painted[n]=value
  }
  })
- if(camera.dirty||moving||newWash||now<1700||delta){
+ if(camera.dirty||moving||newWash||now<1550||delta){
  camera.dirty=false
  for(let layer of [p,c]){
  layer.clearRect(0,0,w,h+40)
  images.forEach((img,j)=>{
  let id=crops[keys[j]],a=id===undefined?1:2,sw=img.width/a,sh=img.height/a
  let x=(id%2||0)*sw,y=(id>1?1:0)*sh
- let width=unit,height=Math.min(width*sh/sw,h*1.45),top=-Math.max(0,height-h)*.05
+ let width=unit,height=width*sh/sw,top=-Math.max(0,height-h)*(a===2&&sw/sh<1.2?.34:.105)
  if(layout==='C'){
  for(let r=0;r<2;r++)layer.drawImage(img,x+sw*r*.5,y,sw*.5,sh,r*w*.64,0,w*.36,h)
  }else layer.drawImage(img,x+3,y+3,sw-6,sh-6,j*unit-pan,top,width,height)
@@ -197,7 +206,7 @@ function paint(t){
  }
  }
  clearTimeout(weatherTimer)
- if(!g.slow&&(moving||newWash||now<1700))requestPaint()
+ if(!g.slow&&(moving||newWash||now<1550))requestPaint()
  else if(rain&&!g.slow)weatherTimer=setTimeout(requestPaint,60)
 }
 function queueSketch(){if(!sketchTimer)sketchTimer=setTimeout(()=>{sketchTimer=0;save()},420)}
@@ -219,6 +228,9 @@ function pageText(key,layout,x,body,items,location){
  story.innerHTML=body;story.scrollTop=0
  if(!browser)return
  $('loc').textContent=location
+ const updateArrow=()=>{$('more').hidden=story.scrollHeight-story.clientHeight-story.scrollTop<4}
+ story.onscroll=updateArrow;requestAnimationFrame(updateArrow)
+ if(!window.scrollWatch){window.scrollWatch=new ResizeObserver(()=>story.onscroll());window.scrollWatch.observe(story)}
  story.getAnimations?.().forEach(a=>a.cancel())
  if(!g.slow)story.animate([{opacity:.06,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:350})
  picture(key,layout,x,items)
