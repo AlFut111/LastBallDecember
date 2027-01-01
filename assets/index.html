@@ -8,27 +8,6 @@ main{width:44vw;max-height:88vh;overflow:auto;padding:1vh 1vw 2vh 0;scrollbar-wi
 .map{position:relative;height:59vh;overflow:hidden;background:repeating-radial-gradient(ellipse at 60% 40%,transparent 0 25px,#b79d7626 26px 28px)}.map button{position:absolute;transform:translate(-50%,-50%);background:#f8edd6;color:#413621;font-size:.9em}.map .visit{background:#2c494c;color:#fff2ce}.map svg{width:100%;height:100%}#route{stroke-dasharray:1 5;animation:walk 1.5s linear infinite}@keyframes walk{to{stroke-dashoffset:-24}}
 @media(max-height:500px){main{width:47vw}body{font-size:15px}#base{padding-left:3vw;background:linear-gradient(90deg,#f9eed9 8%,#f9eed9ed 48%,transparent 60%)}nav{font-size:14px;bottom:2vh}article{padding:3vh 3vw}button{padding:.35em .52em}}
 @media(orientation:portrait){#base{justify-content:end;padding:4vw;background:linear-gradient(transparent 15%,#f9eed9f7 38%,#f9eed9 68%)}main{width:92vw;height:56vh;margin-bottom:8vh}h1{font-size:13vw}#face{width:29vh;top:3vh;right:calc(50vw - 14.5vh)}nav{max-width:100%;font-size:13px}}
-html,body{height:100%;overflow:hidden;background:#eee1c8}
-#art{animation:none;overflow:hidden;background:#f8eed9}#face{display:none!important}
-#base{pointer-events:none;background:none;padding:0;justify-content:end;align-items:center}
-main,nav,#tools,#spots button,#fold{pointer-events:auto}
-main{width:min(96vw,1240px);padding:2vh 3vw 2.4vh;max-height:42vh;line-height:1.32;background:linear-gradient(99deg,#f6e8ccfa,#fff5dff5 48%,#f2dfbff5);box-shadow:0 3px 28px #23190940;outline:1px solid #aa814f75;outline-offset:-6px;margin:0 0 2vh;scrollbar-width:thin;height:auto}
-main h2{display:inline;font-size:1.22em;font-weight:600;margin-right:1em;color:#733d23}main small{display:block;letter-spacing:.14em;color:#735d3f}main p{margin:.26em 0}main button{font-size:.92em}main .line{display:inline-block;width:auto;margin-right:.8em;border-color:#96754d;color:#14414a;font-weight:600}main .line:hover{color:white}
-nav{top:2vh;bottom:auto;right:1.6vw;max-width:84vw;gap:.22em}nav button,#fold,.spot{font:500 clamp(13px,1.9vh,19px) Georgia;background:#233b3bea;color:#fff4d7;border:1px solid #e6ca8f9e;box-shadow:0 2px 6px #30201333;border-radius:20px;padding:.52em .9em}
-#fold{position:fixed;left:1.6vw;top:2vh;z-index:2}#spots{position:fixed;inset:0}.spot{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fff2cfed;color:#422f1b;border:1px solid #9a7037;animation:openSpot .7s both}.spot:before{content:'✦ ';color:#9e4b23}.spot:hover{background:#193840;color:white}@keyframes openSpot{from{opacity:0}}
-#base[data-home="yes"]{justify-content:center;align-items:start;background:linear-gradient(90deg,#f8ead3 2%,#faedd7ec 23%,#f8ead3a6 38%,transparent 61%)}
-#base[data-home="yes"] main{margin:0 0 0 5vw;background:none;box-shadow:none;outline:0;max-height:92vh;width:51vw;padding:1vh 0}
-#base[data-home="yes"] h1{font-size:min(7vw,12vh);margin:.36em 0}
-#base[data-home="yes"] input{margin:.8em 0}#base[data-home="yes"] #fold{display:none}
-#base[data-hidden="yes"] main,#base[data-hidden="yes"] nav,#base[data-hidden="yes"] #spots{display:none}
-.land,.tone,.graphite,.lamp,.paint{position:absolute;inset:0;background-size:cover;background-position:center 38%;background-repeat:no-repeat}
-.land{transition:transform 1.35s cubic-bezier(.27,.65,.25,1),opacity .8s;transform-origin:50% 40%}
-.graphite{filter:url(#etch);opacity:.69}
-.paint{mask-image:linear-gradient(110deg,black 43%,transparent 53%);mask-size:245% 100%;mask-position:100% 0;transition:mask-position 1.8s ease}
-.ready .paint{mask-position:0 0}
-.tone{mask-image:radial-gradient(ellipse 52% 80% at 50% 64%,#000 29%,#000c 51%,transparent 99%);transition:mask-position 1.4s;mask-size:150% 100%}
-.lamp{background:radial-gradient(ellipse at 68% 32%,#ffd4874a,transparent 23%);mix-blend-mode:screen;animation:shine 4s infinite alternate}
-@keyframes shine{from{opacity:.17}to{opacity:.78}}
 .quiet *{transition:none!important}
 #veil{z-index:8}
 article.sheet{background:linear-gradient(98deg,#e1cca0,#f6eaca 4%,#fff5dc 49%,#e8d9ba 50%,#f6ead0 51%,#eedfb9);font-size:1.09em}
@@ -38,128 +17,388 @@ article.press{width:min(950px,96vw);padding:2vh 3vw 4vh;background:#f2e7cb;color
 .press hr{border:0;border-bottom:3px double #625039}.columns{columns:2;column-gap:2em;column-rule:1px solid #68523788;text-align:justify;font-size:.95em}.columns p{margin:0 0 .65em;text-indent:1em}.columns section{break-inside:avoid}.press blockquote{margin:.4em 0;text-align:left}.press header{top:-2vh;background:#f2e7cb}
 .map{height:67vh;background:url(plan.webp) center/100% 100%;isolation:isolate}.map:before{content:'';position:absolute;inset:0;background:inherit;filter:grayscale(1) sepia(.24) brightness(1.13);mask-image:var(--grey);mask-composite:intersect;z-index:-1}.map button{box-shadow:0 2px 9px #30241359;border-radius:2em}.map svg{position:absolute;inset:0;pointer-events:none}
 #route{animation:none}#routeMask{animation:run 1.65s both}@keyframes run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media(max-height:500px){main{font-size:15px;max-height:44vh;padding:2.5vh 3vw}nav button,#fold,.spot{padding:.44em .7em}main .line{padding:.38em .24em}main small{display:inline;margin-right:1em}main h2{font-size:1.12em}#base[data-home="yes"] main{max-height:95vh}}
-@media(orientation:portrait){main{max-height:48vh}#base[data-home="yes"] main{width:88vw}#base[data-home="yes"] h1{font-size:13vw}nav{max-width:70vw}.columns{columns:1}.spot{font-size:12px}.map{height:50vh}}
-main{position:relative}main h2:after{content:"";display:block;margin-bottom:.3em}#spots{z-index:1;bottom:50%;height:100%;pointer-events:none}#spots button{pointer-events:auto}.map button{white-space:nowrap}article.press section b{display:block;text-align:center;border-top:1px solid;padding:.3em 0}article.press blockquote{font-size:1.13em}#veil article.sheet{width:min(710px,83vw)}@media(max-height:500px){main h2:after{display:inline}main h2{margin-right:.5em}main .line{padding:.32em .2em}}
-</style><svg width="0" height="0" style="position:absolute"><defs><filter id="etch" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 4 -1 0 -1 0" divisor="1" bias=".87" preserveAlpha="true"/><feColorMatrix values="1 0 0 0 .07  0 1 0 0 .03  0 0 1 0 -.06  0 0 0 1 0"/></filter></defs></svg>
+html,body{height:100%;overflow:hidden}body{--inset:max(3.5vw,env(safe-area-inset-left),env(safe-area-inset-right));--teal:#164c4a;--red:#883d27;--bar:clamp(42px,8.5vh,68px);background:#f8eed9;color:#36291e;font:clamp(16px,2.4vmin,25px)/1.39 Georgia,"Times New Roman",serif}
+body:before,#grain{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 36%,#fff9e9,transparent 68%),linear-gradient(95deg,#dcc79b54,transparent 20%,transparent 80%,#caaf7844)}
+#grain{opacity:.095;mix-blend-mode:multiply;z-index:5}
+#base{position:fixed;inset:var(--bar) 0 0;padding:0;display:block;background:none}
+#view,main{position:absolute;inset:0}#view{touch-action:none;cursor:grab;overflow:hidden}#view:active{cursor:grabbing}
+#view canvas{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}#ink{filter:url(#etch);opacity:.69;mix-blend-mode:multiply}#wash{mix-blend-mode:multiply}
+main{width:auto;height:auto;max-height:none;overflow:auto;scrollbar-width:thin;margin:0;padding:1vh var(--inset) 1em;scrollbar-color:#ad956b99 transparent;align-content:safe center;overscroll-behavior:contain}
+main::-webkit-scrollbar{width:3px}main::-webkit-scrollbar-thumb{background:#987f5288}
+[data-side=L] main{right:64%;padding-right:1vw}
+[data-side=R] main{left:64%;padding-left:1vw}
+[data-side=C] main{left:33%;right:33%;padding-inline:1vw}
+[data-side=B] main{top:64%;padding-top:1vh}
+[data-side=L] #view{left:36%}[data-side=R] #view{right:36%}[data-side=B] #view{bottom:36%}
+main p{margin:.44em 0}main h2{color:#573521;font-size:1.39em;line-height:1.14;margin:.35em 0}main h1{font-size:min(6vw,12vh);margin:.23em 0;color:#163e42}
+main .voice{font-size:.76em;display:block;letter-spacing:.11em;color:var(--red);margin-top:.65em}
+main .think{font-style:italic;color:#435654}main .think small{display:block;color:#436864;font-style:normal}
+.guide{font:500 .82em/1.36 system-ui;color:#785b33;margin:.65em 0}
+main button.line{background:none;color:var(--teal);font-weight:bold;border:0;padding:.52em .12em;line-height:1.22;font-size:.95em}
+main button.line:before{content:'❧';font-weight:400;color:#98542f}
+main button.line:hover{color:var(--red);text-decoration:underline}
+main button.line+button.line{border-top:1px solid #916b3a36}
+[data-side=B] main .line{display:inline-block;width:auto;margin-right:2em;border:none!important}
+#head{position:fixed;inset:0 0 auto;display:flex;align-items:center;height:var(--bar);justify-content:space-between;padding:0 var(--inset);gap:1em;color:var(--teal)}
+#head>small{font-size:clamp(10px,1.3vw,16px);letter-spacing:.1em;line-height:1.2}
+#head nav{position:static;max-width:none;flex-wrap:nowrap;gap:.32em;font-size:clamp(13px,1.65vw,19px)}
+nav button,#focus button,#backtxt{box-shadow:none;background:transparent;color:var(--teal);border:0;padding:.55em .28em;font-size:inherit;font-weight:bold;white-space:nowrap}nav button:hover,#focus button:hover{background:none;color:var(--red)}
+#focus{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:.5em;max-width:95%;font-size:clamp(13px,1.7vw,20px)}
+#focus .arrow{font-size:1.64em;line-height:.95;padding:.26em .5em}
+#focus button:disabled{opacity:.24}#action{text-decoration:underline;text-decoration-color:#9c803a88;text-underline-offset:.2em}
+[data-side=C] #focus,.full main,.full #head,.full #focus,#backtxt,#base[data-home=yes] #focus{display:none}.full #backtxt{position:fixed;right:var(--inset);top:0;display:block;z-index:3}.full #base,.full #base #view{inset:0}
+#veil{z-index:8}article.sheet{width:min(745px,87vw);animation:letter .48s}
+@keyframes letter{from{transform:translateY(25%) scaleY(.5) rotate(-4deg);opacity:0}}
+#base[data-home=yes]{top:0}#base[data-home=yes] main{right:57%;padding-left:5vw}#base[data-home=yes] #view{left:43%}
+#player{width:95%;margin:.5em 0;background:#fff9ed65;border:0;border-bottom:1px solid #90704a;border-radius:0}
+.on{background:#1b4545;color:#fff4d7}
+#pages button{min-height:32px}.map button{white-space:nowrap}.press section b{display:block;text-align:center;border-top:1px solid;padding:.3em 0}
+@media(max-height:500px){body{font-size:16px}main{line-height:1.3}main h2{font-size:1.21em}main .voice{margin-top:.3em}main p{margin:.29em 0}main .guide{font-size:13px}#head nav{font-size:14px}#head{gap:.4em}#head>small{max-width:42vw}nav button{padding-inline:.25em}}
+@media(max-width:670px){#head nav{font-size:12px;gap:0}#head>small{font-size:9px}#focus{gap:0}}
+@media(orientation:portrait){#base[data-home=yes] main{inset:43% 0 0;text-align:center;padding:1em}#base[data-home=yes] #view{inset:0 0 57%}main h1{font-size:11vw}[data-side=B] main{top:51%}[data-side=B] #view{bottom:49%}#head{height:68px;flex-direction:column;justify-content:center;gap:0}#head>small{font-size:10px}#base{top:68px}.map{height:53vh}.map button{font-size:12px}.columns{columns:1}}
 
-<div id="art"></div><canvas id="snow"></canvas><div id="base"><div id="face"></div><div id="spots"></div><button id="fold" onclick="foldText($('base').dataset.hidden!=='yes')"></button><main id="story"></main><nav id="nav"></nav></div><div id="veil"></div><audio id="music" src="music.mp3" loop></audio>
+</style><svg width="0" height="0" style="position:absolute"><defs><filter id="etch" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 4 -1 0 -1 0" divisor="1" bias=".87" preserveAlpha="true"/><feColorMatrix values="1 0 0 0 .07  0 1 0 0 .03  0 0 1 0 -.06  0 0 0 1 0"/></filter></defs></svg>
+<div id="grain"></div><div id="head"><small id="loc"></small><nav id="nav"></nav></div>
+<div id="base"><div id="view"><canvas id="ink"></canvas><canvas id="wash"></canvas><canvas id="life"></canvas><div id="focus"><button aria-label="Влево" id="prev" class="arrow" onclick="browse(-1)">‹</button><button id="action" onclick="chooseView()"></button><button aria-label="Вправо" id="next" class="arrow" onclick="browse(1)">›</button></div></div><main id="story"></main></div>
+<button id="backtxt" onclick="expand(false)">Вернуть текст</button><div id="veil"></div><audio id="music" src="music.mp3" loop></audio>
+
 <script>
 const $=id=>document.getElementById(id),B=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>',line=(t,a)=>B(t,a,'line'),esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),pos=i=>(i%2?'100%':'0')+' '+(i>1?'100%':'0')
 let slot=0,g,ac,frame=0,scene='',timer,origin=0,here=0,previous=null
-function load(i){slot=i;page=0;only=false;q="";pen=false;draft=[0,30];g=JSON.parse(localStorage.getItem('ball'+i)||'null')||{name:'',step:0,e:[],place:0,seen:[0],cuts:[],rules:[],marks:{},pins:[],cols:innerWidth>=1000?3:2,rows:20,vol:.23,fx:true,scale:1,fun:[0,0,0],asks:[],attempts:0};apply();render()}
-function save(){localStorage.setItem('ball'+slot,JSON.stringify(g))}
+function load(i){slot=i;page=0;mode=0;only=false;q="";pen=false;draft=[0,30];g=JSON.parse(localStorage.getItem('december04'+i)||'null')||{name:'',step:0,e:[],place:0,seen:[0],cuts:[],rules:[],marks:{},pins:[],cols:innerWidth>=1000?3:2,rows:20,vol:.23,fx:true,scale:1,fun:[0,0,0],asks:[],attempts:0};apply();render()}
+function save(){localStorage.setItem('december04'+slot,JSON.stringify(g))}
 function apply(){music.volume=g.vol;document.body.className=g.slow?'quiet':'';document.body.style.zoom='';story.style.fontSize=g.scale+'em'}
 function sound(){if(g.vol)music.play().catch(()=>{});else music.pause()}
 function scratch(){if(!g.fx)return;try{ac=ac||new AudioContext();ac.resume();let d=ac.createBuffer(1,6000,44100),s=ac.createBufferSource(),f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2700;let a=d.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()-.5)*.09*Math.sin(Math.PI*i/6000);s.buffer=d;s.connect(f);f.connect(ac.destination);s.start()}catch{}}
 document.addEventListener('click',e=>{if(e.target.closest('button'))scratch()},true)
 let flakes=Array.from({length:94},()=>[Math.random(),Math.random(),Math.random()+.3])
-function winter(){if(snow.hidden)return;let c=snow.getContext('2d');snow.width=innerWidth;snow.height=innerHeight;if(!g.slow){c.fillStyle='#fffbecbb';for(let f of flakes){c.beginPath();c.arc(f[0]*innerWidth+Math.sin(frame*.01+f[1]*9)*17,(innerHeight*f[1]+frame*f[2])%innerHeight,f[2]*1.7,0,7);c.fill()}frame++}}
-setInterval(winter,55)
-function foldText(h){$('base').dataset.hidden=h?'yes':'no';$('fold').textContent=h?'Вернуть текст':'Скрыть текст'}
-function look(x,z=1.09){
- let el=art.lastElementChild;if(!el)return
- el.style.transform='translateX('+((50-x)*(z-1))+'%) scale('+z+')'
- el.querySelector('.tone').style.maskPosition=Math.min(100,Math.max(0,150-2*x))+'% 0'
-}
-function showArt(){
- if(typeof window==='undefined')return
- let k=g.step,c=k===1?g.ch:0,i=g.place
- $('base').dataset.home=k?'no':'yes';foldText(false)
- let key=!k?'town':k===1?(c<=2||c===8?'street':c<=7?'office':c<=15?'ball':c<=17?'guest':'salon'):k===8?['square','salon','print','school','anna','office'][i]:['print','salon','anna','print','dawn','dawn','dawn'][k-9]
- let src=({town:'town.webp',street:'street.webp',office:'office.webp',ball:'ball.webp',guest:'guest.webp',salon:'salon.webp',square:'square.webp',school:'school.webp',anna:'anna.webp'})[key]||'scenes.webp'
- snow.hidden=!['square','town','street','dawn'].includes(key)
- if(scene!==key){
- scene=key
- let old=art.lastElementChild,el=document.createElement('div')
- el.className='land';el.style.opacity=0
- el.innerHTML='<div class="graphite"></div><div class="paint"><div class="tone"></div></div><div class="lamp"></div>'
- for(let layer of el.querySelectorAll('.graphite,.tone')){
- layer.style.backgroundImage='url('+src+')'
- if(key==='print'||key==='dawn'){layer.style.backgroundSize=innerWidth>=innerHeight?'202% auto':'auto 202%';layer.style.backgroundPosition='right '+(key==='print'?'12%':'93%')}
- }
- art.append(el)
- let img=new Image()
- img.onload=()=>{if(old){old.classList.remove('ready');setTimeout(()=>old.remove(),1400)}
- requestAnimationFrame(()=>{el.style.opacity=1;requestAnimationFrame(()=>el.classList.add('ready'))})}
- img.src=src
- }
- look(c?[0,26,76,30,44,74,63,29,60,21,82,17,53,63,73,46,27,64,42][c]:k===8?[36,49,58,29,75,32][i]:k?52:72,k?1.09:1)
- let s=$('spots');s.innerHTML=''
- function add(x,y,t,fn){let b=document.createElement('button');b.className='spot';b.style.left=x+'%';b.style.top=y+'%';b.textContent=t;b.onclick=()=>{look(x,1.19);fn()};s.append(b)}
- function note(x,t,d){add(x,42,t,()=>pop(t,'<p>'+d+'</p>'+B('Вернуться','closePop()')))}
- if(c===1||c===2){
- note(24,'Расспросить извозчика','«Хорошо ли у вас в городе знают друг друга?»<p>Извозчик прищурился.</p>«Вас ещё никто не знает. А что вы из сыскной полиции, мы уже со вчерашнего дня знаем».')
- note(76,'Достать поручение','<small>Из канцелярии губернатора</small><blockquote>До начала сбора пожертвований на балу сверить имена четырёх дежурных со списком управы. О всякой перемене в составе дежурных известить меня лично.</blockquote>')
- }
- if(c>=3&&c<=5)note(72,'Присмотреться к соседу','Он всё пишет и пишет. С вашего места хорошо видно, что перо уже с минуту не оставляет на листе ни следа.')
- if(c===7)add(36,45,'Четверо дежурных',welcomeBook)
- if(c===8)note(28,'Спросить о калоше','Лев сложил вырезку вчетверо.<p>«Так это он сам дал объявление?»</p>«Нет, жена. Она хочет знать, где он её потерял».')
- if(c>=9&&c<=11)note(21,'Заглянуть за ёлку','Из густых ветвей торчали два лакированных носка.<p>«Милостивый государь, если вы ищете городского голову, то я уже ушёл. Они опять насчёт хора». </p>')
- if(c>=12&&c<=15)add(24,38,'Проверить список',()=>{g.checked=true;save();pop('У стола пожертвований','Климов тихонько называл фамилии. Вы ставили галочки. На четвёртой он придержал вам руку.<p>«Вы меня тоже проверьте. А то я, выходит, сам себе разрешил деньги собирать».</p>'+B('Сверить и его подпись','closePop()'))})
- if(c===16||c===17)note(81,'У чайного стола','Анна сдвинула стаканы, освобождая на подносе место для блюдца.<p>«Вишнёвое у вас есть? Он косточки на ложку выкладывает. По пяти штук в ряд. Я, бывало, нарочно собью, он опять с начала…»</p>Она посмотрела на дверь.')
- if(c===18)note(24,'Взглянуть на окно','Мелкий снег уже успел растаять на подоконнике. Вы попросили никого не впускать и послали Климова за приставом.')
- if(k===8){
- if(i===0){add(33,42,'На лёд',()=>holiday(2));add(82,40,'Волчок',()=>holiday(0))}
- if(i===1){add(47,46,'Стол',()=>read(0));add(80,35,'Дарья',()=>read(3))}
- if(i===2)add(65,40,'Пробный лист',()=>read(5))
- if(i===3)add(29,40,'Спросить Веру',()=>read(12))
- if(i===4)add(72,40,'Выслушать Анну',memory)
- if(i===5)add(31,43,'О книге',()=>side(0))
- }
-}
-function answer(n){
- g.reply=n;save()
- pop('В управе',n===1?'«Лев Андреевич, поставьте на переплёте свою фамилию».<p>Климов обмакнул перо и вывел мелко, в самом углу, одну букву.</p>«А покрупнее?»<p>Он взглянул на соседа. Тот молча подал ему своё широкое перо.</p>':'«Пётр Иванович, сделайте одолжение. Снесите книгу в сани».<p>Он приподнял её за корешок.</p>«А далеко сани?»<p>«У правого крыльца».</p>Пётр Иванович вздохнул. «Надо было мне всё же пошутить насчёт одной улицы».',false)
- veil.firstElementChild.insertAdjacentHTML('beforeend',B('Уточнить имена дежурных','chapter(7)'))
-}
-
 function closePop(){clearTimeout(timer);veil.innerHTML=''}
 function pop(title,html,wide=false){veil.innerHTML='<article class="'+(wide?'wide':/Материалы дела|Письмо|поручение|Листок/.test(title)?'sheet':'')+'"><header><small>'+title+'</small>'+B('×','closePop()')+'</header>'+html+'</article>'}
 function step(n){closePop();g.step=n;save();render()}
 const names=['Лев Климов','Яков Руднев','Вера Соколова','Анна Веденеева'],sites=['Соборная площадь','Бальный зал','Типография','Училище','Дом Анны','Управа'],locations=[5,2,3,4],portrait=[-1,-1,1,2,3,0]
 const news='<center><small>№ 104　✦　31 декабря　✦　Пять копеек</small><h2>Александровские вести</h2><hr><b>К приезду Государя Императора</b></center><p>Завтра в полдень ожидается прибытие императорского поезда. На Соборной площади состоится открытие памятника К. Ракитину. Депутация от города поднесёт Государю альбом с отчётом о двадцатилетней деятельности зимних столовых.</p><hr><b>Городская хроника</b><p>За ужином на сегодняшнем балу будет объявлена сумма, собранная на завтраки для школьников. Гости благоволят передавать деньги исключительно дежурным в белых повязках.</p><b>От редакции</b><p>Вчера по недосмотру редакции было напечатано, что городской голова будет петь в детском хоре. Следует читать «будет присутствовать при пении». Приносим извинения городскому голове, равно и хору.</p><b>Частные объявления</b><p>Потеряна калоша, правая. Левую, найденную вчера у катка, прошу за мою не принимать. П. Л.</p><hr><center>К Новому году</center><blockquote>Если вспомните нынче человека, который сделал вам добро, напишите ему хоть два слова. Вы и не подозреваете, как он обрадуется.<br>К. Ракитин</blockquote><small>Из рождественского выпуска двадцатилетней давности</small>'
-const intro=[
-['Александровск','Вы служите в сыскной полиции. Сегодня губернатор прислал вас в Александровск проверить четверых сборщиков пожертвований на новогоднем балу.<p>Сани стали у городской управы. Извозчик указал кнутом на два крыльца.</p><p>«Вот и управа. В который подъезд прикажете?»</p>На одном крыльце дворник сбивал лёд. На другом такой же дворник прибивал к перилам еловые лапы.','Какой из них парадный?',-1,-1],
-['Два крыльца','«К завтрему левый. А сегодня ещё правый».<p>Завтра по этой улице должен был проехать государь. За последние три дня в Александровске успели переменить два подъезда, название площади и половину программы встречи.</p>До бала ещё два часа. Чтобы сверить четыре фамилии, вам хватит и четверти.','Подняться по правому крыльцу',-1,-1],
-['Четверть часа','За конторкой юноша в новом мундире уже надевал пальто. Услышав ваше имя, он с облегчением снял его опять.<p>«Климов. Лев Андреевич. Я уж думал, не дождусь. Сейчас принесу список».</p>Он подошёл к шкафу, присел и, обхватив обеими руками нижнюю полку, потянул её на себя.<p>Это оказалась книга.</p>','Сколько же у вас сборщиков?',2,0],
-['Список','«Двадцать тысяч ровно. С младенцами».<p>Вы подождали. Климов тоже.</p>«Лев Андреевич, я просил прислать фамилии четырёх дежурных».<p>За соседним столом скрипнул стул. Пётр Иванович, старший чиновник управы, вдруг поднёс бумагу к самому носу.</p>','Кто же вам поручил остальных?',2,0],
-['Пётр Иванович','«Пётр Иванович передал, что вам к приезду государя надобно знать всех жителей. Я три недели списки сличал. Ночью вчера кончил».<p>«Лёвушка, да ведь я пошутил!»</p>Пётр Иванович положил бумагу. Климов провёл ладонью по переплёту.<p>«А я к вам на другой день приходил. Спрашивал, как быть с покойниками».</p>','И что же вам ответили?',2,0],
-['Три недели','«Вы велели выбывших отмечать красным», напомнил Климов.<p>«А я думал, Лёвушка, ты тоже шутишь…»</p>Пётр Иванович ещё улыбался. Потом перевернул несколько страниц. На каждой внизу стояло число. Он вернулся к первой.<p>«Ты, стало быть, и в сочельник здесь сидел?»</p>Климов застегнул на книге обе пряжки. «Я домой ужинать ходил».','Оставьте книгу мне. А где наши четверо?',2,0],
-['Книга имён','«На закладке. Там ещё прежний адрес каждого, если переехал. Видите, Веденеева теперь живёт за училищем, а письма всё носят на мельницу. Ей бы пригодилось, если бы хоть на почте знали».<p>Он развернул план, вписал карандашом новый адрес и уже без смущения спросил, нет ли у вас ещё поручения.</p>','Попросить Климова проводить вас на бал',2,0],
-['У газетной лавки','Лев купил два экземпляра «Вестей». Из одного аккуратно вырезал объявление и убрал в карман.<p>«Пётр Иванович третьего дня потерял калошу. Вчерашнюю газету он от жены спрятал, а в сегодняшней опять напечатано».</p>','Развернуть свой экземпляр',-1,-1],
-['Под лестницей','К началу бала вы успели. К первому вальсу опоздали. Под лестницей застряла ёлка, и четверо распорядителей давали единственному дворнику четыре разных совета.<p>«Позвольте», сказала пожилая дама. И открыла вторую створку.</p>','Познакомиться с дамой',0,-1],
-['Анна Веденеева','«Сколько у нас в городе способных людей, вы ещё узнаете. А пока подержите, будьте добры».<p>Анна вручила вам тарелку с тремя пряниками и принялась поправлять мальчику шарф. Из рукава у него выскользнула красная варежка.</p>«Одна? Алёша, мы с тобою о чём условились?»','Отдать Алёшке пряник',0,3],
-['Красная варежка','«А вторую я сам на ёлку повесил. Мама меня в толпе не найдёт, а варежку сразу увидит».<p>«Ну, тогда уж встань под ней», посоветовала Анна.</p>Алёшка подумал и побежал к ёлке. На полпути вернулся за вторым пряником.','Пройти к столу для пожертвований',0,-1],
-['Яков Ильич Руднев','Хозяин типографии ловко завязывал тесёмки на коробках. Одну подвинул к вам.<p>«Вот ваше жалованье за сегодняшний вечер. Два пряника. Ровно вдвое больше моего».</p>Увидев у вас газету, он привычно загнул уголок.','Это вы исправляли заметку о хоре?',0,1],
-['Поправка','«Я. Городской голова требовал извинения. А уж про хор я прибавил от себя».<p>В эту минуту незнакомка тронула его за плечо. Учительница в вишнёвом платье показала на часы.</p>«Яков Ильич, вы обещали мне дать взглянуть на альбом до печати».<p>«Вера Павловна, вы ведь без красного карандаша и на бал не ходите».</p>','О чём вы спорите?',0,2],
-['Вера Соколова','«Об одной цифре. Он говорит, что в таком прекрасном издании её никто не заметит. Я говорю, что замечу я».<p>Руднева позвали к оркестру. Вера спрятала карандаш в перчатку.</p>«Вам смешно? Попробуйте объяснить тридцати детям, что в этом месяце у них будет один завтрак на двоих».','Спросить об альбоме',0,2],
-['Портрет над оркестром','«Завтра его поднесут государю, при открытии памятника. А вон и сам благодетель. Над флейтистом».<p>На портрете молодой человек с непокорной прядью над левым глазом щурился, как щурятся перед зеркалом.</p>«Ракитин. Умер двадцать лет назад. И сколько я себя помню, непременно поздравляет нас к празднику».','Вернуться к входу',0,-1],
-['Без приглашения','Без пяти одиннадцать у дверей остановился запорошённый снегом господин с плоской папкой. Швейцар в третий раз пересмотрел список.<p>«Как же мне доложить о вас, если вас тут нет?»</p>Гость взглянул поверх его плеча на портрет.<p>«Так и доложите. Ракитин пришёл за своим письмом».</p>','Обернуться на голос Анны',0,-1],
-['Костя','«Костя! Костя Лунёв!»<p>Анна сделала два шага навстречу. Господин потянулся к её руке. С папки на белую перчатку упала капля подтаявшего снега.</p>«Аня, погоди. Дай мне пять минут. После хоть до утра с тобой просижу».<p>Анна велела подать два стакана чаю.</p>','Проводить гостя взглядом',0,3],
-['Одиннадцать часов','Он прошёл в малую гостиную. Из зала принесли стулья для детского хора. Пока вы помогали убрать их с дороги, за дверью с силой ударились о стол.<p>Занавеску втянуло в открытое окно. Гость лежал на ковре. Врач, опустившись рядом, нащупал запястье и попросил остановить музыку.</p>В тишине за спиной звякнули два подстаканника.','Осмотреть гостиную',0,-1]]
-function prologue(k){
- let [h,d,t,a,p]=intro[k-1];if(k===15)d+=(g.checked?'<p>Четыре галочки в списке. Теперь можно было и потанцевать.</p>':'<p>Вы с Климовым сверили подписи всех четверых дежурных. Поручение губернатора было исполнено.</p>');showArt(a,p)
- let action=k===8?'paper(true)':k===intro.length?'gain(0);g.place=1;g.seen=[5,1];step(8);read(0)':'chapter('+(k+1)+')'
- story.innerHTML='<small>'+(k===8?'Газетная лавка':['У крыльца управы','Канцелярия управы','Бальный зал','У малой гостиной'][k<=2?0:k<=7?1:k<=15?2:3])+'</small><h2>'+h+'</h2>'+d+'<p>'+line(t,action)+(k===6?line('Попросить Климова подписать книгу','answer(1)')+line('Поручить Петру Ивановичу отнести книгу в сани','answer(2)'):'')+'</p>'+(k>1?B('‹ Перечитать','chapter('+(k-1)+')'):'')+(k===7?B('Взглянуть на закладку','welcomeBook()'):'')
- story.scrollTop=0
+const browser=typeof window!=='undefined',clamp=(n,a=0,b=1)=>Math.max(a,Math.min(n,b))
+const artFiles={street:'street.webp',ball:'ball.webp',square:'square.webp',office:'office.webp',guest:'guest.webp',anna:'anna.webp',town:'town.webp',school:'school.webp',salon:'salon.webp',print:'scenes.webp',dawn:'scenes.webp',road:'winter.webp',doctor:'winter.webp',maid:'winter.webp',stall:'winter.webp',dance:'scenes.webp',desk:'scenes.webp'}
+const crops={dance:0,print:1,desk:2,dawn:3,road:0,stall:1,maid:2,doctor:3}
+const neighbour={road:'street',street:'stall',square:'town',stall:'square',town:'square',salon:'maid',maid:'salon',guest:'ball',doctor:'salon',print:'town',anna:'desk',school:'desk',office:'desk',ball:'dance',dawn:'square'}
+let shot,camera,drag,revision=0,frames={},clock=0,sketchTimer,weatherTimer
+function expand(on){document.body.classList.toggle('full',on);initArt()}
+function pointAt(x){if(!camera)return;camera.to=clamp(x*camera.unit-camera.w/2,0,camera.limit);requestPaint()}
+function browse(dir){
+ if(!camera)return
+ let {to,unit,w,limit}=camera,a=shot.actions.map(s=>clamp(s[0]*unit-w/2,0,limit)).filter(n=>dir*(n-to)>4)
+ camera.to=dir<0?(a.at(-1)??0):(a[0]??limit);requestPaint()
 }
-function welcomeBook(){pop('Листок, вложенный в книгу','<h2>Дежурные из Заречья</h2>'+names.map((n,i)=>'<p>'+n+' · '+jobs[i]+'</p>').join('')+'<hr>В книге можно отыскать человека по имени, оставить заметку и приложить документы. Когда понадобится сверить показания, Климов передаст вам её вместе с планом.')}
-function chapter(k){g.ch=k;step(1)}
+function chooseView(){if(camera)shot.actions[camera.idx]?.[2]()}
+function focusBar(){
+ let {pan,w,unit,limit}=camera,i=-1,d=Infinity
+ shot.actions.forEach(([x],j)=>{let b=Math.abs(x*unit-pan-w/2);if(b<d){i=j;d=b}})
+ if(i!==camera.idx){camera.idx=i;$('action').textContent=shot.actions[i]?.[1]||''}
+ $('prev').disabled=pan<2;$('next').disabled=pan>limit-2
+}
+function initArt(){
+ let turn=++revision,{clientWidth:w,clientHeight:h}=$('view')
+ if(!w||!h||!shot)return
+ let full=document.body.classList.contains('full'),{key,x,side}=shot,layout=full?'F':side
+ let split=layout==='C',keys=split||!g.step?[key]:[key,neighbour[key]],ratio=Math.min(1.6,devicePixelRatio,1600/w)
+ let ph=h-(split||!g.step?0:38)
+ let unit=split?w:!g.step?Math.max(w,h*1.77):Math.max(w*.83,ph*1.86)
+ let offset=camera?.key===key?(camera.pan+camera.w/2)/camera.unit:null
+ camera=null;drag=null
+ Promise.all(keys.map(id=>{
+ let src=artFiles[id];if(!frames[src])frames[src]=new Promise(ok=>{let img=new Image;img.onload=()=>ok(img);img.src=src})
+ return frames[src]
+ })).then(images=>{
+ if(turn!==revision)return
+ let ctx=['ink','wash','life'].map(name=>{let cv=$(name);cv.width=w*ratio;cv.height=h*ratio;let a=cv.getContext('2d');a.scale(ratio,ratio);return a})
+ let mask=document.createElement('canvas');mask.width=Math.ceil(w/4);mask.height=Math.ceil(ph/4)
+ let m=mask.getContext('2d'),noise=m.createImageData(mask.width,mask.height)
+ let dots=new Float32Array(mask.width*mask.height)
+ for(let j=0;j<dots.length;j++){
+ let u=j%mask.width,v=j/mask.width|0
+ dots[j]=.5*Math.sin(v*.34+Math.sin(u*.17))+.23*Math.cos(u*.68-v*.31)+.39*Math.sin(u*.21+v*.14)+Math.random()*.55
+ }
+ let limit=Math.max(0,unit*keys.length-w),to=clamp((split?.5:x)*unit-w/2,0,limit)
+ camera={key,keys,w,h:ph,ctx,images,layout,unit,mask,m,noise,dots,started:performance.now(),progress:[],dirty:true,limit,to,pan:offset===null?to:clamp(offset*unit-w/2,0,limit)}
+ requestPaint()
+ })
+}
+function picture(key,place,x,actions=[]){
+ if(!browser)return
+ let side=innerWidth<innerHeight?'B':place
+ shot={key,side,x,original:place,actions:actions.slice().sort((a,b)=>a[0]-b[0])}
+ $('base').dataset.side=side;$('base').dataset.home=g.step?'no':'yes'
+ if(!camera||camera.key!==key||camera.layout!==side||camera.w!==$('view').clientWidth)initArt()
+ else{camera.idx=null;pointAt(x)}
+}
+function requestPaint(){if(!clock)clock=requestAnimationFrame(paint)}
+function paint(t){
+ clock=0
+ if(!camera)return
+ let {ctx,w,h,unit,keys,images,mask,m,noise,dots,started,layout,key,progress,to}=camera
+ let [p,c,l]=ctx,now=g.slow?5000:t-started,delta=to-camera.pan
+ let pan=camera.pan=g.slow||Math.abs(delta)<.6?to:camera.pan+delta*.22
+ focusBar()
+ let moving=Math.abs(pan-to)>.1,rain=['road','street','town','square','stall','dawn'].includes(key)
+ let mw=mask.width,mh=mask.height,span=unit/64,history=g.sketch??={}
+ let newWash=false,painted=[]
+ keys.forEach((name,k)=>{
+ let bits=history[name]??=Array(64).fill(0)
+ for(let i=0;i<64;i++){
+ let n=k*64+i,x=(n+.5)*span-pan,v=Math.abs(x-w/2)/w
+ if(layout==='C')v=Math.min(Math.abs(x-w*.17),Math.abs(x-w*.83))/w
+ let active=v<.43,old=bits[i],at=progress[n]
+ if(active&&at===undefined)at=progress[n]=now
+ let value=old?.84:0
+ if(at!==undefined){
+ let age=g.slow?1:clamp((now-at-90-v*420)/830)
+ value=Math.max(value,age)
+ if(age<1)newWash=true
+ else if(!old){bits[i]=1;queueSketch()}
+ }
+ painted[n]=value
+ }
+ })
+ if(camera.dirty||moving||newWash||now<1700||delta){
+ camera.dirty=false
+ for(let layer of [p,c]){
+ layer.clearRect(0,0,w,h+40)
+ images.forEach((img,j)=>{
+ let id=crops[keys[j]],a=id===undefined?1:2,sw=img.width/a,sh=img.height/a
+ let x=(id%2||0)*sw,y=(id>1?1:0)*sh
+ let width=unit,height=Math.min(width*sh/sw,h*1.45),top=-Math.max(0,height-h)*.05
+ if(layout==='C'){
+ for(let r=0;r<2;r++)layer.drawImage(img,x+sw*r*.5,y,sw*.5,sh,r*w*.64,0,w*.36,h)
+ }else layer.drawImage(img,x+3,y+3,sw-6,sh-6,j*unit-pan,top,width,height)
+ })
+ }
+ for(let pass=0;pass<2;pass++){
+ let a=noise.data
+ for(let x=0;x<mw;x++){
+ let u=x/mw,world=(pan+w*u)/unit,f=world*64,k=f|0
+ let wet=(painted[k]||0)*(1-f+k)+(painted[k+1]??painted[k]??0)*(f-k)
+ let seam=Math.min(world%1,1-world%1),sx=layout==='L'?u:layout==='R'?1-u:layout==='C'?Math.abs(u-.5)-.166:1
+ let edge=clamp(sx*7),j=x
+ for(let y=0;y<mh;y++,j+=mw){
+ let v=y/mh,r=dots[j],border=Math.min(edge,clamp((1-v)*6),clamp(v*18),clamp(seam*13))
+ let sketch=clamp((now/560-u*.38+r*.09)*2)
+ let color=clamp((wet-.46*(1-v)+r*.14+.06*Math.sin(v*18))*1.65)
+ a[4*j+3]=255*(border<.02?0:clamp((border+r*.19-.08)*1.32))*(pass?color:sketch)
+ }
+ }
+ m.putImageData(noise,0,0);let layer=ctx[pass];layer.globalCompositeOperation='destination-in';layer.drawImage(mask,0,0,w,h);layer.globalCompositeOperation='source-over'
+ }
+ }
+ l.clearRect(0,0,w,h+40)
+ if(!g.slow&&rain){
+ for(let [x,y,z] of flakes){
+ let bx=((w*x-pan*z*.31+Math.sin(t*.00075+x*91)*9)%w+w)%w,by=(h*y+t*.023*z)%h
+ l.fillStyle='rgba(255,255,247,'+(.78*clamp(5*(1-by/h)))+')';l.beginPath();l.arc(bx,by,z*1.75,0,7);l.fill()
+ }
+ }
+ clearTimeout(weatherTimer)
+ if(!g.slow&&(moving||newWash||now<1700))requestPaint()
+ else if(rain&&!g.slow)weatherTimer=setTimeout(requestPaint,60)
+}
+function queueSketch(){if(!sketchTimer)sketchTimer=setTimeout(()=>{sketchTimer=0;save()},420)}
+if(browser){
+ let v=$('view')
+ v.onpointerdown=e=>{if(!camera||e.target.tagName==='BUTTON'||!e.isPrimary||camera.layout==='C')return;drag=[e.clientX,camera.pan];v.setPointerCapture(e.pointerId)}
+ v.onpointermove=e=>{if(!drag||!camera)return;camera.to=clamp(drag[1]+drag[0]-e.clientX,0,camera.limit);requestPaint()}
+ v.onlostpointercapture=()=>drag=null
+ addEventListener('resize',()=>{if(!shot)return;let s=innerWidth<innerHeight?'B':shot.original;shot.side=s;$('base').dataset.side=s;initArt()})
+ let tile=document.createElement('canvas');tile.width=tile.height=180
+ let a=tile.getContext('2d'),gr=a.createImageData(180,180)
+ for(let i=0;i<gr.data.length;i+=4){gr.data[i]=gr.data[i+1]=gr.data[i+2]=Math.random()*180+75;gr.data[i+3]=255}
+ a.putImageData(gr,0,0);$('grain').style.backgroundImage='url('+tile.toDataURL()+')'
+}
 
-function render(){let k=g.step;nav.innerHTML=B('Настройки','settings()');if(k>=8||g.ch>=8)nav.innerHTML=B('Газета','paper()')+nav.innerHTML;if(k>=8)nav.innerHTML=B('План','map()')+B('Книга','book()')+B('Дело','dossier()')+B('Почта','hint()')+nav.innerHTML
-if(!k){showArt();story.innerHTML='<small>Александровск　·　31 декабря</small><h1>Последний<br>бал декабря</h1><p><i>Новогодний детектив　·　0.3</i></p><input id="player" maxlength="35" placeholder="Ваше имя" size="16"><p>'+B('Начать расследование','start()','on')+'</p>'+B('Выбрать сохранение','profiles()');return}
-if(k<8)return prologue(g.ch||1);if(k===8)room();else finale();story.scrollTop=0}
+const where=k=>['Дорога в Александровск','Городская управа','Канцелярия управы','Газетная лавка','Соборная площадь','Бальный зал','У малой гостиной','Малая гостиная'][k<=3?0:k<=5?1:k<=13?2:k===14?3:k===15?4:k<=22?5:k<=25?6:7]
+const note=s=>'<div class="guide">'+s+'</div>',say=(n,s)=>'<small class="voice">'+n+'</small><p>'+s+'</p>',mind=s=>'<div class="think"><small>Мои мысли</small>'+s+'</div>',act=(t,k)=>line(t,'chapter('+k+')')
+function pageText(key,layout,x,body,items,location){
+ story.innerHTML=body;story.scrollTop=0
+ if(!browser)return
+ $('loc').textContent=location
+ story.getAnimations?.().forEach(a=>a.cancel())
+ if(!g.slow)story.animate([{opacity:.06,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:350})
+ picture(key,layout,x,items)
+}
+function chapter(k){
+ if(g.step===1&&g.ch!==k)(g.past??=[]).push(g.ch)
+ g.ch=k;step(1)
+}
+function previousPage(){g.ch=g.past.pop();step(1)}
+function order(){
+ pop('Письмо из канцелярии губернатора','<h2>Лично в руки</h2><p>До открытия сбора на балу сличите список дежурных с книгой управы. Удостоверьтесь, что каждый из четверых получил повязку лично.</p><p>В случае подмены сбор приостановить. О результате доложить мне до прибытия императорского поезда.</p><hr><i>31 декабря</i><p>'+B(g.ch===1?'Сложить письмо и обдумать поручение':'Убрать письмо',g.ch===1?'chapter(2)':'closePop()','on')+'</p>')
+}
+function interlude(name,body,key,x=.5,more=''){
+ closePop();pageText(key,x>.5?'L':'R',x,body+more+line('Вернуться','render()'),[[x,'Вернуться',render]],name)
+}
+function register(){
+ pop('Управа · Книга имён','<h2>Четверо на дежурстве</h2>'+say('Лев Климов','Я вложил полоску бумаги. На ней все четверо. Начнём с моей фамилии, я покажу, как отыскать запись.')+names.map((n,i)=>line(n,'registerEntry('+i+')')).join(''))
+}
+function registerEntry(i){
+ let x=db[i]
+ pop('Городская управа · Лист '+(Math.floor(all.indexOf(x)/40)+1),'<h2>'+x.name+'</h2>'+x.a+' · '+x.job+' · '+districts[x.d]+(i===0?say('Климов','Тут и занятие моё, и где живу. Поставьте закладку, тогда в другой раз сразу откроете на мне.')+B('Заложить страницу Климова','if(!g.pins.includes(0))g.pins.push(0);chapter(13)','on'):note('Имя совпадает со списком. Теперь найдите самого Климова.')+B('Вернуться к списку','register()')))
+}
+function cityPlan(){
+ let to=g.ch===15?1:0
+ pop('План Александровска','<div class="map" style="--grey:linear-gradient(transparent,transparent)">'+[[5,'Управа'],[0,'Площадь'],[1,'Бал']].map(([i,n])=>'<button '+(i===to?'class="visit" onclick="chapter('+(to?16:15)+')"':'disabled')+' style="left:'+points[i][0]+'%;top:'+points[i][1]+'%">'+n+'</button>').join('')+'</div>'+note(to?'Коснитесь надписи «Бал». Надо успеть к открытию сбора.':'Коснитесь надписи «Площадь». Оттуда видны окна бального зала.'),true)
+}
+function prologue(k){
+ let key='road',x=.32,layout='R',body='',views=[]
+ if(k<=3)views=k===1?[[.32,'Поручение',order]]:[[.3,'Спросить извозчика',()=>chapter(3)],[1.78,'К управе',()=>chapter(4)]]
+ else if(k<=5){key='street';layout='L';x=.71;views=[[.17,'Извозчик',()=>chapter(5)],[.8,'Канцелярия',()=>chapter(6)]]}
+ else if(k<=13){key='office';x=.31;views=[[.31,'Книга',()=>k===12?register():interlude('Лев Климов',say('Климов','Вы уж простите за кляксу на первой странице. Я тогда ещё торопился.'),'office',.32)],[.8,'Старший чиновник',()=>interlude('Пётр Иванович',k<9?'Старший чиновник уже с минуту водит пером по бумаге. Перо сухое.':'Пётр Иванович разгладил на книге загнувшийся уголок.','office',.8)]]}
+ else if(k<=15){key=k===14?'stall':'square';layout='B';views=k===14?[[.45,'Вечерний номер',()=>paper(true)],[1.45,'План города',cityPlan]]:[[.32,'Каток',()=>holiday(2)],[1.7,'План города',cityPlan]]}
+ else if(k<=22){key='ball';layout='L';x=.7;views=[[.12,'У ёлки',()=>interlude('За ёлкой','Из густых ветвей торчали два лакированных носка.'+say('Незнакомый бас','Милостивый государь, если вы ищете городского голову, то я уже ушёл. Они опять насчёт хора.'),'ball',.12)],[1.55,'Вальс',()=>interlude('У оркестра','У стены пожилой господин шевелил губами, считая шаги. Дама рядом с ним едва заметно кивнула. На следующем круге он решился.','ball',1.5)]]}
+ else if(k<=25){key='guest';views=[[.29,'У дверей',()=>expand(true)],[.81,'Чайный стол',()=>interlude('Чайный стол','На двух блюдцах лежит по ложечке. Анна ставит рядом третье, для вишнёвых косточек.','guest',.82)]]}
+ else {key=k===26?'salon':'doctor';x=.47;views=[[.49,'Осмотреться',()=>expand(true)]]}
+ switch(k){
+ case 1:body='<h2>31 декабря. В санях</h2>Вы служите в сыскной полиции. Сегодня вас послал в Александровск сам губернатор.<p>В кармане лежит его письмо. На сгибе бумага уже протёрлась.</p>'+line('Перечитать поручение','order()');break
+ case 2:layout='B';body='На прошлой ярмарке двое с чужими повязками собрали деньги на школьные завтраки. До школы не дошло ни копейки. Вы разыскали обоих.'+mind('Губернатор помнит то дело. Завтра в городе ждут государя. Сегодня мне надо проверить сборщиков на балу.')+note('Проведите пальцем по рисунку в сторону города или нажмите стрелку. Текст прокручивается отдельно.')+act('Расспросить извозчика',3)+act('Подъехать к управе',4);break
+ case 3:body=say('Вы','А в управе меня ждут?')+say('Извозчик','Вас, сударь, весь город ждёт. Из управы с утра три раза приходили узнавать, не приехали ли вы.')+'Он помолчал.'+say('Извозчик','А теперь уж и я полюбопытствую. Кого ловить будем?')+act('«Пока только время». Ехать к управе',4);break
+ case 4:body='Сани остановились у двух крылец. У ближнего дворник расстилал ковёр. К дальнему, под вывеску канцелярии, тянулась цепочка мокрых следов.'+say('Извозчик','Вам в канцелярию. Там дежурит Лев Андреевич Климов.')+act('Войти в канцелярию',6)+act('Для кого стелют ковёр?',5);break
+ case 5:layout='R';x=.16;body=say('Извозчик','Завтра по нему губернатор пройдёт. А сегодня дворник на него даже городского голову не пустил.')+say('Дворник','Он сапог не вытер.')+act('Вытереть сапоги и войти',6);break
+ case 6:body='Молодой чиновник уже надевал пальто. Когда вы представились, он снял его опять.'+say('Лев Климов','Вы за списком? Сейчас, я только дверь шкафа с петель сниму.')+'Он вытащил со дна шкафа толстую книгу и прижал её к груди.'+act('«Сколько же у вас сборщиков?»',7);break
+ case 7:body=say('Лев Климов','Сборщиков четверо. А жителей у нас ровно двадцать тысяч. С младенцами.')+say('Вы','Я просил прислать четыре фамилии. Кто же вам поручил остальных?')+say('Климов','Пётр Иванович. Вон, у окна.')+act('Обратиться к Петру Ивановичу',8);break
+ case 8:x=.83;layout='L';body='Старший чиновник у окна опустил листок, за которым до сих пор прятался.'+say('Пётр Иванович','Лёвушка, да ведь я пошутил! Сказал, что к приезду государя сыщик у нас каждого по имени спросит.')+say('Климов','А я три недели списки сличал. Я же к вам ещё приходил. Спрашивал, как быть с покойниками.')+act('Что же вам ответили?',9);break
+ case 9:layout='C';body=say('Климов','Выбывших отмечать красным.')+say('Пётр Иванович','А я думал, Лёвушка, ты тоже шутишь…')+'Он пролистал книгу. Внизу каждой страницы стояло число. Вернулся к первой.'+say('Пётр Иванович','Ты, стало быть, и в сочельник здесь сидел?')+say('Климов','Я домой ужинать ходил.')+act('Попросить Климова подписать свой труд',10)+act('Поручить Петру Ивановичу отнести книгу в сани',11);break
+ case 10:g.reply=1;body='Лев вывел в самом углу переплёта крохотную букву.'+say('Вы','А покрупнее?')+'Климов оглянулся на соседа. Тот молча подал ему своё широкое перо.'+act('Попросить список дежурных',12);break
+ case 11:g.reply=2;layout='L';x=.79;body='Пётр Иванович попробовал приподнять книгу одной рукой. Потом обеими.'+say('Пётр Иванович','А далеко сани?')+say('Вы','За дальним крыльцом. Только сперва дайте сверить имена.')+say('Пётр Иванович','Надо было мне всё же пошутить насчёт одной улицы.')+act('Раскрыть книгу на столе',12);break
+ case 12:body=say('Климов','Вот дежурные. Я себя первым вписал. Хотите покажу, как искать? Книга у вас до завтра побудет. Мне за неё теперь и краснеть нечего.')+note('Откройте список и найдите запись Климова. Листать все страницы не придётся.')+line('Открыть Книгу имён','register()');break
+ case 13:views=[[.33,'Моя закладка',()=>pins()],[1.42,'На улицу',()=>chapter(14)]];body='Пётр Иванович сам застегнул на книге обе пряжки. Климов развернул на столе план города.'+say('Климов','До бала успеем пройтись. Покажу вам, где у нас каток. А у газетчика возьмём вечерний номер.')+note('Вверху открылся раздел «Книга». Там останется ваша закладка.')+act('Выйти с Климовым к газетной лавке',14);break
+ case 14:body='Мальчишка протянул вам «Вести». Климов купил ещё один экземпляр и тут же вырезал объявление.'+say('Климов','Пётр Иванович третьего дня потерял калошу. Вчерашнюю газету он от жены спрятал, а в сегодняшней опять напечатано.')+line('Развернуть газету','paper(true)')+line('Выбрать дорогу на плане','cityPlan()');break
+ case 15:body='На катке мальчик в одной варежке пытался догнать собственную шапку. За площадью зажглись окна бального зала.'+mind('К началу сбора все четверо должны быть за столом. Там я и сверю подписи.')+line('Пройти к залу по плану','cityPlan()')+line('Задержаться у катка','holiday(2)')+line('Взглянуть на волчок','holiday(0)');break
+ case 16:layout='B';body='В дверях застряла ёлка. Четверо распорядителей давали единственному дворнику четыре разных совета.'+say('Пожилая дама','Позвольте.')+'Она открыла вторую створку.'+act('Помочь даме с подносом',17);break
+ case 17:body=say('Анна Веденеева, попечительница','Анна Веденеева. Да подержите же вы пряники, я вам после распишусь. Алёша, где у тебя вторая варежка?')+say('Алёшка','На ёлке. Мама меня в толпе не найдёт, а варежку сразу увидит.')+'Анна поправила ему шарф. Мальчик побежал под ёлку. На полпути вернулся за вторым пряником.'+act('Пройти к столу дежурных',18);break
+ case 18:return roll()
+ case 19:layout='B';body='Все четверо расписались при вас. Вы запечатали донесение губернатору и отдали его курьеру.'+say('Климов','Теперь у нас полчаса до ужина. Вам показать, кто здесь кто?')+act('Спросить об альбоме для государя',20)+act('Подойти к портрету над оркестром',21);break
+ case 20:body=say('Вера Соколова, учительница','Я просила Руднева дать мне альбом до печати. Он уверяет, что одной неверной цифры никто не заметит.')+'Она достала из перчатки короткий красный карандаш.'+say('Вера','Попробуйте объяснить тридцати детям, что у них завтра один завтрак на двоих.')+act('Кого изобразили на портрете?',21);break
+ case 21:body='Над оркестром висел портрет молодого человека. Прядь над левым глазом никак не хотела лежать гладко.'+say('Вера Соколова','Это Ракитин. На его деньги открыли первые зимние столовые. Умер двадцать лет назад. И сколько я себя помню, непременно поздравляет нас к празднику.')+line('Найти поздравление в газете','paper()')+act('Узнать, отчего у дверей спорят',23);break
+ case 23:body='Без пяти одиннадцать. Швейцар в третий раз проверил список гостей. Перед ним стоял господин с запорошённой снегом папкой.'+say('Швейцар','Как же мне доложить о вас, если вас тут нет?')+say('Гость','Так и доложите. Ракитин пришёл за своим письмом.')+act('Обернуться на голос Анны',24);break
+ case 24:layout='L';x=.67;body=say('Анна','Костя! Костя Лунёв!')+'Он протянул ей руку. С папки на белую перчатку упала капля талого снега.'+say('Гость','Аня, дай мне пять минут. После хоть до утра с тобой просижу.')+'Он вошёл в малую гостиную. Анна велела подать два стакана чаю.'+act('Спросить Анну, давно ли она его знает',25);break
+ case 25:layout='L';x=.77;body=say('Анна','С тех пор, как он мне за косу…')+'За дверью глухо стукнуло. Анна умолкла. В коридор выскочила девушка в переднике.'+say('Девушка','Доктора! Скорее!')+act('Открыть дверь гостиной',26);break
+ case 26:layout='B';body='<h2>Одиннадцать часов</h2>Гость лежал на ковре у письменного стола. На виске темнела кровь. Вы опустились рядом. Из зала прибежал врач.'+say('Вы','Климов, никого сюда не пускайте. Пошлите за приставом.')+act('Подождать, пока врач осмотрит гостя',27);break
+ case 27:body='Врач отпустил руку гостя и закрыл часы.'+say('Врач','Он мёртв. Видите рану на виске? Его ударили тяжёлым предметом.')+'Смолк оркестр. За вашей спиной звякнули два подстаканника.'+mind('Убийство. Человек, который это сделал, мог ещё не выйти из зала.')+act('Взять расследование на себя',28);break
+ case 28:key='salon';layout='L';body=say('Пристав','Я поставлю людей у выходов. Вы видели гостя живым и знаете дежурных. Осмотрите комнату, пока я перепишу гостей.')+mind('Сначала запишу, что здесь было, пока ничего не трогали. Потом найду девушку, которая позвала врача.')+line('Осмотреть стол и завести дело','beginCase()')
+ }
+ pageText(key,layout,x,body,views,where(k))
+}
+const actors=['office','print','school','anna'],viewsX=[.32,.68,.29,.72]
+function roll(){
+ let checked=g.checked??=[]
+ let one=i=>line((checked.includes(i)?'✓ ':'')+names[i],'meet('+i+')')
+ let content='<h2>Стол пожертвований</h2>'+mind('Нужны четыре подписи. Каждому я сам вручу повязку. С кого начать?')+note('Получено подписей · '+checked.length+' из 4')+(checked.length===4?act('Отправить донесение губернатору',19):'')+names.map((_,i)=>one(i)).join('')
+ pageText('ball','L',.65,content,[[.5,'Руднев',()=>meet(1)],[.72,'Соколова',()=>meet(2)],[.91,'Веденеева',()=>meet(3)]],where(18))
+}
+function meet(i){
+ let script=[
+ 'Лев уже держит перо над бумагой.'+say('Лев Климов','А меня тоже проверьте. А то я, выходит, сам себе разрешил деньги собирать.'),
+ 'Хозяин типографии завязывает тесёмки на коробках. Одну подвигает к вам.'+say('Яков Руднев','Ваше жалованье за вечер. Два пряника. Ровно вдвое больше моего.')+say('Вы','А вы здесь за кого?')+say('Руднев','За казначея. Вот и считайте, как я веду дела.'),
+ 'Учительница в вишнёвом платье перечитывает каждую строчку, даже две зачёркнутые.'+say('Вера Соколова','Сначала покажите, под чем я подпишусь. В прошлый раз я таким манером взялась дирижировать хором.'),
+ 'Пожилая дама, выручившая дворника, замечает у вас на рукаве пряничные крошки.'+say('Анна Веденеева','Вот теперь узнаю. Я вас и запомнила по тому, что вы один догадались взять у меня блюдо.')
+ ][i]
+ let done=g.checked.includes(i),x=[.31,.53,.72,.89][i]
+ pageText('ball',x<.5?'R':'L',x,script+(done?note('Подпись есть. Повязка вручена.'):line('Получить подпись и вручить повязку','signFor('+i+')'))+line('К списку дежурных','roll()'),[[x,'К списку',roll]],'Бал · '+names[i])
+}
+function signFor(i){if(!g.checked.includes(i))g.checked.push(i);save();roll()}
+function beginCase(){g.place=1;g.seen=[5,0,1];gain(0);step(8);read(0)}
+function currentTask(){
+ let c=g.ch
+ if(g.step===1)return c<4?'Прочесть поручение губернатора и доехать до городской управы.':c<12?'Найти в канцелярии Льва Климова и получить список дежурных.':c<14?'Сверить список в книге и взять план города.':c<16?'Через площадь пройти на бал.':c<=18?'Вручить повязки лично и получить четыре подписи. Осталось собрать '+(4-(g.checked||[]).length)+'.':c<23?'Поручение исполнено. Узнать, к чему готовится город.':c<26?'Понять, кто пришёл без приглашения.':c<28?'Выяснить, что случилось в гостиной.':'Зафиксировать следы и опросить свидетелей.'
+ if(!has(3))return 'Осмотреть гостиную. Кто позвал врача и что успел увидеть?'
+ if(!has(4))return 'Проверить показание по книге дежурств. Где хранятся записи о выдаче повязок?'
+ if(!has(1)||!has(2))return 'Установить, с чем гость пришёл на бал. Осмотр комнаты ещё не закончен.'
+ if(!has(5)||!has(6)||!has(7)||!has(8))return 'Проверить имя гостя и цель его приезда. Сверить бумаги с рассказами людей, которые его знали.'
+ if(!has(9)||!has(10))return 'Выяснить, о чём спорили перед печатью альбома. Где можно проверить цифры?'
+ if(!has(11))return 'Сличить вещественные доказательства в зале.'
+ if(!has(15))return 'Проверить, кто где был в одиннадцать. Ответы дежурных можно сверить с показаниями других людей.'
+ if(![0,1].every(i=>g.facts?.includes(i)))return 'В деле сопоставить документы. Объяснить время поездки и известие в старой газете.'
+ return 'Выбрать собеседника, объяснить мотив и предъявить три доказательства.'
+}
+function tasks(){
+ pop('Моя записная книжка','<h2>Что предстоит</h2>'+currentTask()+'<hr>'+(g.step===8?
+ '<p>В деле остаются документы и показания. Выберите два материала в разделе «Сопоставить». Удачные наблюдения запишутся здесь.</p>'+summary()+line('Открыть дело','dossier()')+line('Книга имён и закладки','pins()')+line('Как проверять целые группы','teachRules()')+line('Попросить совета у наставника','hint()'):
+ line('Перечитать поручение','order()')+note('Рисунок можно двигать пальцем или стрелками. Подчёркнутая надпись у рисунка открывает действие. Текст прокручивается отдельно.'))+'<p>Мои записи</p><textarea placeholder="Записать наблюдение" oninput="g.note=this.value;save()">'+esc(g.note||'')+'</textarea>')
+}
+function teachRules(){
+ pop('Заметка Климова','<p>Допустим, вы уверены, что ищете взрослого. В «Исключениях» выберите «Младше» и укажите возраст. Книга покажет, сколько имён вычеркнет. Решение за вами.</p><p>Любую черту можно стереть. Если на имя пришлось две, отмена одной оставит вторую. Дежурства станут доступны после сверки ведомости.</p>'+B('Попробовать','rules()')+B('Вернуться к делу','dossier()'))
+}
+function toolsMenu(){
+ pop('В портфеле',line('Записная книжка и задачи','tasks()')+line('Перечитать поручение','order()')+(g.ch>=14||g.step>=8?line('Вечерняя газета','paper()'):'')+(g.step===8?line('Почта · советы наставника','hint()'):'')+line('Осмотреть рисунок целиком','closePop();expand(true)')+line('Настройки и сохранения','settings()'))
+}
+function render(){
+ let k=g.step,c=g.ch||1
+ if(browser)document.body.classList.remove('full')
+ nav.innerHTML=!k?'':(k>=9?B('Настройки','settings()'):(k===1&&g.past?.length?B('‹ Назад','previousPage()'):'')+B('Задачи','tasks()')+(k===8||c===14||c===15?B('План',k===8?'map()':'cityPlan()'):'')+(k===8||c>=13?B('Книга','pins()'):'')+(k===8?B('Дело','dossier()')+B('Совет','hint()'):'')+B('Портфель','toolsMenu()'))
+ if(!k)return pageText('town','L',.71,'<small>Александровск　·　31 декабря</small><h1>Последний<br>бал декабря</h1><i>Новогодний детектив　·　0.4</i><p><input id="player" maxlength="35" placeholder="Ваше имя" size="16"></p>'+B('Начать расследование','start()','on')+line('Сохранения и настройки','settings()'),[],'')
+ if(k<8)return prologue(c)
+ if(k===8)return room()
+ finale()
+}
 function start(){g.name=player.value.trim()||'Сыщик';sound();chapter(1)}
+function room(){
+ let i=g.place,n=portrait[i]
+ let opt=(id,t,req=true)=>req?line((has(id)?'✓ ':'')+t,'read('+id+')'):''
+ let desc=[
+ 'На катке ещё горят фонари. На несколько минут можно отложить дело.',
+ 'Из буфетной в зеркале виден край стола. У двери девушка в переднике. Это Дарья Лукина. Она и позвала доктора.',
+ 'Руднев снимает с верёвки влажный оттиск. Замечает вас и вешает обратно, печатью к стене.'+say('Яков Руднев','Вы дверь прикройте. Бумага сырая, на холоде коробится. Прислали за альбомом?'),
+ 'Вера расставляет миски. Одну, с отбитым краем, отставляет себе.'+say('Вера Соколова','Знаете, о чём меня первым делом спросил Костя? Всё ли ещё у нас дают на завтрак пшённую кашу. Я сказала, что теперь овсяную. Он очень серьёзно спросил, кто же на это согласился.'),
+ 'Анна снимает с очков тонкую нитку.'+say('Анна Веденеева','Я уж и забыла, что он всегда так говорит. Пять минут. В последний раз я его после этих пяти минут двадцать лет не видела.'),
+ say('Лев Климов','Пётр Иванович остался за меня дежурить. Велел идти спать. Я уж и лёг. А тут за мной прислали.')][i]
+ let controls=[
+ line('Бросить снежок у катка','holiday(2)')+line('Раскрутить волчок','holiday(0)')+line('Украсить ёлку','holiday(1)'),
+ opt(3,'Спросить Дарью, что она видела')+opt(1,'Проверить пол под столом')+opt(2,'Искать документы в карманах гостя')+opt(0,'Свериться с записью об осмотре')+opt(11,'Сличить повязки с лоскутом',has(4)&&has(3)),
+ opt(5,'Взглянуть на пробный лист')+opt(8,'Попросить подшивку «Вестей»')+opt(10,'Сверить оттиск с рукописью Лунёва',has(5)&&has(9)&&has(2))+opt(15,'Проверить слова Руднева у наборщика',g.asks.includes(1)),
+ opt(9,'Проверить в училище цифры из альбома',has(5))+opt(12,'Спросить, зачем задержали печать')+line('Что сталось с завтраками?','side(2)'),
+ opt(6,'Показать план проезда',has(1))+line('Когда вы видели Лунёва в последний раз?','memory()')+opt(7,'Показать оттиск портрета',has(5)&&has(6)),
+ opt(4,'Сверить слова Дарьи с ведомостью',has(3))+opt(8,'Сверить старые записи')+opt(13,'Уточнить время у вахтёра',g.asks.includes(0))][i]
+ let actions=[[.48,'К плану',map]]
+ if(i===1)actions=[[.44,'Стол',()=>read(1)],[1.45,'Дарья',()=>read(3)]]
+ if(i===0)actions=[[.31,'Каток',()=>holiday(2)],[.85,'Волчок',()=>holiday(0)],[1.45,'План города',map]]
+ if(n>=0)actions=[[viewsX[n],'Спросить об алиби',()=>ask(n)],[1.42,'К плану',map]]
+ pageText(['square','salon','print','school','anna','office'][i],['B','L','L','R','L','R'][i],n<0?.46:viewsX[n],desc+note(currentTask())+controls+(n>=0?line('Где вы были в одиннадцать?','ask('+n+')')+(n===2?'':line(['О книге','О газетной поправке','','О двух стаканах'][n],'side('+n+')')):'')+line('Выбрать место на плане','map()'),actions,sites[i])
+}
+function read(i){
+ let fresh=!has(i);gain(i)
+ if(fresh&&[3,4,5,6,7,9,12,15].includes(i)){
+ let j=[3,4,5,6,7,9,12,15].indexOf(i),name=['Дарья Лукина','Лев Климов','Наборщик','Анна Веденеева','Анна Веденеева','Вера Соколова','Вера Соколова','Подмастерье'][j]
+ interlude(name,say(name,moments[i]),['maid','office','print','anna','anna','school','school','print'][j],[.46,.31,.52,.7,.7,.26,.26,.5][j],line('Прочесть запись в деле','filePage('+i+')'))
+ return
+ }
+ filePage(i)
+}
+function filePage(i){
+ render()
+ let help=i===0?note('Первая запись уже в папке «Дело». Там можно перечитать улики, сопоставить две из них и записать свою версию. Начните со свидетеля у дверей. Если понадобится помощь, нажмите «Совет».'):i===3?note('В «Деле» можно сопоставить показание с осмотром комнаты.')+line('Попробовать сопоставить','compare(3)'):i===4?line('Как исключать группы в книге','teachRules()'):''
+ pop('Материалы дела　·　'+g.e.length,ev(i)+help+B('Убрать в папку','closePop()')+B('Сопоставить','compare('+i+')')+B('Все материалы','dossier()'))
+}
+function ask(i){
+ if(!g.asks.includes(i))g.asks.push(i);save()
+ let follow=['В управу к вахтёру','В типографию к наборщику','Проверить листок исправлений','Проверить у подъезда'][i]
+ let next=['arrive(5)','arrive(2)','arrive(3);read(12)','arrive(4);read(14)'][i]
+ interlude(names[i],say('Вы','Где вы были, когда пробило одиннадцать?')+say(names[i],replies[i]),actors[i],viewsX[i],line(follow,next)+line('К другим показаниям','alibis()'))
+}
+function memory(){interlude(names[3],say(names[3],'Я и окликнула. Он прихрамывает с тех пор, как уронил себе на ногу первую нашу кастрюлю. Девять лет я её берегла, потом дно вывалилось. А вот письма все целы. Хотите посмотреть? Принесите из типографии его рисунок и найдите, кого ещё он ждал к утру.'),'anna',.71)}
+function holiday(i){
+ let n=++g.fun[i];save()
+ interlude('Соборная площадь',[
+ 'Волчок описал три круга, задел медную копейку и остановился на ребре.'+say('Алёшка','А копейку мы с вами где теперь искать будем?'),
+ 'Вы повесили на еловую ветку '+['яблоко','золотой орех','бумажную звезду'][(n-1)%3]+'. Алёшка снизу показывает, что надо бы чуточку повыше.',
+ 'Снежок перелетел через плечо конькобежца и попал прямо в его цилиндр.'+say('Конькобежец','Благодарю! Я уж с третьего круга пытаюсь снять шляпу перед супругой!')][i],'square',[.86,.13,.33][i],line('Ещё раз','holiday('+i+')'))
+}
+
 function paper(first=false){
  let [mast,lead,local,wish]=news.split('<hr>')
  let issue=mast+'<hr>'+lead+'<hr><div class="columns">'+local.replaceAll('<b>','</section><section><b>').slice(10)+'</section><section><b>На льду</b><p>Сегодня каток освещён до полуночи. Сопровождающим детей вход бесплатный. Взрослых без детей просят не выдавать себя за сопровождающих.</p></section><section><hr>'+wish+'</section></div>'
- pop('Вечерний выпуск　·　'+B('Крупнее','this.closest(&quot;article&quot;).style.fontSize=this.textContent===&quot;Крупнее&quot;?&quot;1.28em&quot;:&quot;1em&quot;;this.textContent=this.textContent===&quot;Крупнее&quot;?&quot;Обычный размер&quot;:&quot;Крупнее&quot;'),issue+(first?B('Отправиться на бал','chapter(9)','on'):B('Сложить газету','closePop()')))
+ pop('Вечерний выпуск　·　'+B('Крупнее','this.closest(&quot;article&quot;).style.fontSize=this.textContent===&quot;Крупнее&quot;?&quot;1.28em&quot;:&quot;1em&quot;;this.textContent=this.textContent===&quot;Крупнее&quot;?&quot;Обычный размер&quot;:&quot;Крупнее&quot;'),issue+(first?B('К плану города','cityPlan()','on'):B('Сложить газету','closePop()')))
  if(typeof window!=='undefined')veil.firstElementChild.className='press'
 }
-function profiles(){pop('Локальные сохранения',[0,1,2].map(i=>line((i+1)+'　'+esc(JSON.parse(localStorage.getItem('ball'+i)||'{}').name||'Свободно'),'closePop();load('+i+');sound()')).join(''))}
-function settings(){pop('Предпочтения','<h2>За письменным столом</h2>Музыка <input type=range min=0 max=1 step=.01 value="'+g.vol+'" oninput="g.vol=+this.value;apply();sound();save()"><p>Текст <input type=range min=.85 max=1.45 step=.05 value="'+g.scale+'" oninput="g.scale=+this.value;apply();save()"></p>'+B(g.fx?'Шорох бумаги включён':'Включить шорох','g.fx=!g.fx;save();settings()')+B(g.slow?'Включить движение':'Убрать движение','g.slow=!g.slow;apply();save();settings()')+'<hr>'+line('Профили · '+esc(g.name||'Новое дело'),'profiles()')+line('Начать заново','resetAsk()')+'<small>Александровск и события игры вымышлены. Записи хранятся на устройстве.</small>')}
-function resetAsk(){pop('Стереть текущее прохождение?',B('Сохранить','closePop()')+B('Стереть этот профиль','localStorage.removeItem("ball"+slot);closePop();load(slot)'.replaceAll('"',"'")))}
+function profiles(){pop('Локальные сохранения',[0,1,2].map(i=>line((i+1)+'　'+esc(JSON.parse(localStorage.getItem('december04'+i)||'{}').name||'Свободно'),'closePop();load('+i+');sound()')).join(''))}
+function settings(){pop('Предпочтения','<h2>За письменным столом</h2>Музыка <input type=range min=0 max=1 step=.01 value="'+g.vol+'" oninput="g.vol=+this.value;apply();sound();save()"><p>Текст <input type=range min=.85 max=1.45 step=.05 value="'+g.scale+'" oninput="g.scale=+this.value;apply();save()"></p>'+B(g.fx?'Шорох бумаги включён':'Включить шорох','g.fx=!g.fx;save();settings()')+B(g.slow?'Включить движение':'Убрать движение','g.slow=!g.slow;apply();save();initArt();settings()')+'<hr>'+line('Профили · '+esc(g.name||'Новое дело'),'profiles()')+line('Начать заново','resetAsk()')+'<small>Александровск и события игры вымышлены. Записи хранятся на устройстве.</small>')}
+function resetAsk(){pop('Стереть текущее прохождение?',B('Сохранить','closePop()')+B('Стереть этот профиль','localStorage.removeItem("december04"+slot);closePop();load(slot)'.replaceAll('"',"'")))}
 const evidence=[
 ['Малая гостиная','В правой руке убитого зажат клочок белого полотна с петлёй из синего шёлка. Климов по вашей просьбе собрал повязки у всех дежурных, каждого попросил расписаться на своём пакете. У ножки стола лежит бронзовый пресс с кровью и седым волосом. На ковре один свежий след от мокрого сапога, носком к окну. Под окном снег нетронут. Кто же открыл его и зачем?'],
 ['Листок с путём проезда','Под столом найден план пути от вокзала к площади. На обороте отмечены три остановки и время. Время первой остановки восемь утра. На полях карандашом выведено «Успеть прежде государя».'],
@@ -196,12 +435,11 @@ const moments=[
 'У подъезда сугроб был изрыт полозьями. В сенях за щёткой нашлась расписка. Извозчик оказался здешний. За ним послали мальчика.',
 'Подмастерье долго тёр большим пальцем чёрную полоску на ладони. «Положим, я скажу. А он меня завтра рассчитает. Вы ведь завтра уедете?»'
 ]
-function read(i){let fresh=!has(i);gain(i);render();pop('Материалы дела　·　'+g.e.length,(fresh?'<blockquote>'+moments[i]+'</blockquote>':'')+ev(i)+B('Убрать в папку','closePop()')+B('Сопоставить','compare('+i+')')+B('Все материалы','dossier()'))}
 function side(i){let a=[
 '«В графе о занятиях Алёшка велел написать “помогаю отцу”. Я спросил, чем. Говорит, когда отец считает деньги, я с ним не разговариваю. И ведь попробуйте скажите, что это не помощь».',
 '«Мой наборщик очень способный юноша. На днях он у нас по объявлению сдавал квартиру с хорошей вдовой. Лишнюю букву я вынул. А квартиру, между прочим, сдали в тот же день».',
 '«Алёшка за неделю трижды приносил из дому по два пряника. Я спросила, отчего два. А он говорит, если дать один, сразу видно, кому. Вот и вся наша педагогика за нынешний год».',
-'«Один стакан я потом отдала швейцару. А второй он у меня спросить не решался. Так и стояли мы оба, пока чай не остыл».'];pop(names[i],'<p>'+a[i]+'</p>'+B('Продолжить разговор','closePop()'))}
+'«Один стакан я потом отдала швейцару. А второй он у меня спросить не решался. Так и стояли мы оба, пока чай не остыл».'];interlude(names[i],say(names[i],a[i]),actors[i],viewsX[i])}
 const pairs=[
 [1,6,'Путь государя','Обе бумаги указывают одни остановки. Но сани идут в восемь, а поезд прибывает в полдень. Лунёв хотел привезти людей к памятнику раньше царского кортежа.'],
 [7,8,'Известие о смерти','Много почерков под одним именем. Печатное известие о кончине появилось там, где первоначально говорилось о конце переписки. Чью смерть засвидетельствовала газета?'],
@@ -213,7 +451,7 @@ function compare(a=-1,b=-1){let msg='Выберите два материала.
 if(b>=0){let k=pairs.findIndex(([x,y])=>x===a&&y===b||x===b&&y===a);if(k<0)msg='Вы можете сохранить это наблюдение в записной книжке. Само совпадение ещё ничего не доказывает.';else{g.facts??=[];if(!g.facts.includes(k))g.facts.push(k);save();msg='<b>'+pairs[k][2]+'</b><p>'+pairs[k][3]+'</p>'}}
 pop('На письменном столе',msg+(a<0?'':(b<0?ev(a):'<hr>'+evidence[a][0]+'　×　'+evidence[b][0])+'<p>'+B('Другая пара','compare()')+B('К делу','dossier()')+'</p>')+(b<0?g.e.filter(i=>i!==a).map(i=>line(evidence[i][0],'compare('+(a<0?i:a+','+i)+')')).join(''):'')+'<hr>'+summary())}
 
-function dossier(){pop('Дело о госте　·　'+esc(g.name),B('Сопоставить','compare()')+B('Подозреваемые','sus()')+B('Проверить версию','accuse()','on')+B('Спросить об алиби','alibis()')+'<hr>'+summary()+g.e.map(i=>line(evidence[i][0],'read('+i+')')).join('')+'<p>Записная книжка</p><textarea oninput="g.note=this.value;save()">'+esc(g.note||'')+'</textarea>')}
+function dossier(){if(g.step!==8)return pins();pop('Дело о госте　·　'+esc(g.name),B('Сопоставить','compare()')+B('Подозреваемые','sus()')+B('Проверить версию','accuse()','on')+B('Спросить об алиби','alibis()')+'<hr>'+summary()+g.e.map(i=>line(evidence[i][0],'read('+i+')')).join('')+'<p>Записная книжка</p><textarea oninput="g.note=this.value;save()">'+esc(g.note||'')+'</textarea>')}
 const points=[[47,52],[80,34],[15,34],[18,75],[80,75],[48,18]]
 function route(k){let a=points;return 'M'+a[g.place].join(' ')+' Q52 49 '+a[k].join(' ')}
 function map(to=-1){
@@ -223,58 +461,41 @@ function map(to=-1){
 }
 function go(k){clearTimeout(timer);if(g.slow||k===g.place)return arrive(k);map(k);timer=setTimeout(()=>arrive(k),1780)}
 function arrive(k){g.place=k;if(!g.seen.includes(k))g.seen.push(k);step(8)}
-const desc=[
-'У заставы к утру велено задержать всех чужих. Городничий всерьёз опасается за завтрашний проезд государя. Под брезентом на постаменте угадываются согнутая рука и край сюртука. На другой стороне площади ещё шумит каток.',
-'На пюпитре остался раскрытый вальс. Из буфетной виден кусочек гостиной в зеркале. Девушка у двери мнёт в руках передник.',
-'Руднев снял с верёвки влажный оттиск и тут же повесил обратно, печатью к стене.<p>«Вы дверь прикройте. Бумага сырая, на холоде коробится. Прислали за альбомом? С утра получат, как условились».',
-'Вера расставляла на столе миски. Одну, с отбитым краем, отставила себе.<p>«Знаете, о чём меня первым делом спросил Костя? По прежнему ли у нас дают на завтрак пшённую кашу. Я сказала, что теперь овсяную. Он очень серьёзно спросил, кто же на это согласился».',
-'Анна сняла с очков тонкую нитку. «Я уж и забыла, что он всегда так говорит. Пять минут. В последний раз я его после этих пяти минут двадцать лет не видела».',
-'«Пётр Иванович остался за меня дежурить. Велел идти спать. Я уж и лёг. А тут за мной прислали.»']
-function room(){let i=g.place;showArt([-1,0,1,2,2,2][i],portrait[i]);let opt=(id,t,req=true)=>req?line((has(id)?'✓ ':'')+t,'read('+id+')'):''
-let actions=[line('Пойти на каток','holiday(2)')+line('Раскрутить волчок','holiday(0)')+line('Подойти к ёлке','holiday(1)'),
-opt(0,'Осмотреть стол')+opt(1,'Заглянуть под стол')+opt(2,'Проверить карманы')+opt(3,'Поговорить с Дарьей')+opt(11,'Сверить изъятые повязки с лоскутом',has(4)&&has(3)),
-opt(5,'Взглянуть на пробный лист')+opt(8,'Попросить подшивку «Вестей»')+opt(10,'Сверить оттиск с рукописью Лунёва',has(5)&&has(9)&&has(2))+opt(15,'Расспросить наборщика',g.asks.includes(1)),
-opt(9,'Проверить цифру, о которой спорила Вера',has(5))+opt(12,'Спросить, зачем задержали печать')+line('Что сталось с завтраками?','side(2)'),
-opt(6,'Показать план проезда',has(1))+line('Когда вы видели Лунёва в последний раз?','memory()')+opt(7,'Показать оттиск портрета',has(5)&&has(6)),
-opt(4,'Показать показание Дарьи',has(3))+opt(8,'Сверить старые записи')+opt(13,'Уточнить время у вахтёра',g.asks.includes(0))][i]
-story.innerHTML='<small>Расследование　·　'+(portrait[i]<0?'Александровск':names[portrait[i]])+'</small><h2>'+sites[i]+'</h2>'+desc[i].replace('По прежнему ли','Всё ли ещё')+'<p>'+actions+(portrait[i]>=0&&i!==3?line(['О книге','О газетной поправке','','О двух стаканах'][portrait[i]],'side('+portrait[i]+')'):'')+line('Сопоставить сведения','compare()')+(portrait[i]>=0?line('Где вы были в одиннадцать?','ask('+portrait[i]+')'):'')+line('Выбрать место на плане','map()')+'</p>'}
-function memory(){pop('Дом Анны','<p>«Я и окликнула. Он прихрамывает с тех пор, как уронил себе на ногу первую нашу кастрюлю. Девять лет я её берегла, потом дно вывалилось. А вот письма все целы. Хотите посмотреть? Принесите из типографии его рисунок и найдите, кого ещё он ждал к утру».</p>')}
-function holiday(i){g.fun[i]++;save();let n=g.fun[i];pop('На площади','<center><div style="font-size:4em;color:#964525;animation:open .6s">'+['◈','♠','❄'][i]+'</div>'+['Волчок описал три круга, задел медную копейку и остановился на ребре. Алёшка заглянул под стол. «А копейку мы с вами где теперь искать будем?»','Вы повесили '+['яблоко','золотой орех','бумажную звезду'][(n-1)%3]+'. На соседней ветке всё ещё торчит варежка. Из толпы к ней уже пробирается женщина с такой же варежкой в руке.','Снежок перелетел через плечо лихого конькобежца и попал прямо в его цилиндр. «Благодарю! Я уж с третьего круга пытаюсь снять шляпу перед супругой!»'][i].replace('по прежнему','всё ещё')+'<p>'+B(['Ещё раз','Повесить украшение','Бросить ещё снежок'][i],'holiday('+i+')')+'</p></center>')}
 const replies=['«В передней. Вы уж сами там осведомитесь, отчего я задержался. Спросите у вахтёра. Только уж, пожалуйста, не при Петре Ивановиче».','«В десять минут одиннадцатого я ушёл с бала. До четверти двенадцатого из наборной не выходил. Мальчишка мой подтвердит».','«Я передала в типографию записку и просила задержать печать. Нет, сама не ходила. Мы с девочками завязывали пакеты с пряниками».','«Я была у подъезда. Вот вам записка, которую он оставил в передней. Хоть бы извозчику пришло в голову не брать с меня за обратный конец!»']
 function alibis(){pop('Проверка показаний',names.map((n,i)=>line(n,'ask('+i+')')).join(''))}
-function ask(i){if(!g.asks.includes(i))g.asks.push(i);save();render();pop(names[i],'<p>'+replies[i]+'</p>'+line(['В управу к вахтёру','В типографию к наборщику','Проверить листок исправлений','Проверить у подъезда'][i],['arrive(5)','arrive(2)','read(12)','read(14)'][i])+line('К другим показаниям','alibis()'))}
 let hints=()=>[[1,1,'Вспомните, что осталось у письменного стола.','Осмотрите пол и карманы гостя.'],[2,1,'При госте должны быть бумаги.','Проверьте его карманы.'],[3,1,'Кто мог видеть гостиную со стороны?','Поговорите с девушкой у двери.'],[4,5,'Кому известно, кто дежурил?','Климов ведёт списки в управе.'],[6,4,'Не спешите судить о плане по лицевой стороне.','Покажите его Анне.'],[5,2,'Куда ведёт пропуск гравёра?','В типографии есть пробный оттиск.'],[7,4,'Принесите портрет тому, кто узнал гостя.','Покажите оттиск Анне.'],[8,5,'Чья рука записала смерть Ракитина?','Сверьте старые записи.'],[9,3,'Где можно сверить расходы?','Покажите альбом в училище.'],[10,2,'Что просил изменить гравёр?','Вернитесь в наборную с расходами школы.'],[11,1,'В руке осталась половина вещи.','Соберите повязки в зале.'],[15,2,'Все ли свидетели подтверждают слова хозяина типографии?','Узнайте его алиби и расспросите наборщика.']].find(x=>!has(x[0]))
-function hint(n=0){let a=hints();pop('Письмо наставника','<i>«Вот увидите, лет через сто о нашей почте будут слагать легенды», сказал почтальон.</i><p>'+(n===0?'Вскрыть конверт?':!a?(!g.facts?.includes(0)?['Какие две поездки могли перепутать?','Сопоставьте пометы о времени на двух листках.','В деле нажмите «Сопоставить». Выберите листок с путём проезда и путевой лист саней.'][n-1]:!g.facts?.includes(1)?['Кто мог писать от имени умершего?','Сравните почерки на письме с тем, что выяснилось в архиве.','Сопоставьте «Две половины письма» и «Старую подшивку».'][n-1]:'Теперь проверьте свою версию в разговоре.'):[a[2],'Вам пригодится одно место. '+sites[a[1]]+'.',a[3]][n-1])+'</p>'+(n<3?B(n?'Ещё совет':'Прочесть','hint('+(n+1)+')'):''))}
+function hint(n=0){let a=hints();if(!n)return pop('Письмо наставника','<h2>Спросить совета?</h2>Ваш прежний наставник служит нынче в Александровске. Он остановился над почтовой конторой. Мальчишка из управы берётся сбегать к нему с запиской.'+say('Посыльный','Туда и обратно я за пять минут обернусь. Ещё лет сто так побегаю, и о нашей почте по всей России говорить будут!')+note('Сначала получите вопрос, затем направление поиска. Третья подсказка называет конкретное действие.')+B('Послать записку','hint(1)')+B('Пока сам','closePop()'));pop('Письмо наставника · '+n+' из 3','<p>'+(n===0?'Вскрыть конверт?':!a?(!g.facts?.includes(0)?['Какие две поездки могли перепутать?','Сопоставьте пометы о времени на двух листках.','В деле нажмите «Сопоставить». Выберите листок с путём проезда и путевой лист саней.'][n-1]:!g.facts?.includes(1)?['Кто мог писать от имени умершего?','Сравните почерки на письме с тем, что выяснилось в архиве.','Сопоставьте «Две половины письма» и «Старую подшивку».'][n-1]:'Теперь проверьте свою версию в разговоре.'):[a[2],'Вам пригодится одно место. '+sites[a[1]]+'.',a[3]][n-1])+'</p>'+(n<3?B(n?'Ещё совет':'Прочесть','hint('+(n+1)+')'):''))}
 const districts=['Заречье','Посад','Слобода','Гора'],duties=['Нет','Сбор','Ужин','Гардероб','Оркестр'],jobs=['служащий','печатник','учительница','попечительница'],ages=[24,52,39,66]
 let db=[],fam='Абрам Авде Агап Аксён Антон Архип Барсуков Баранов Бел Блинов Бобров Богдан Борис Быков Вавил Василь Гаврил Глеб Голуб Гончар Горшков Гром Гусев Давыд Демид Дроздов Егоров Ерш Захар Зимин Зотов Иван Игнат Ильин Карп Кисел Ковалёв Козлов Королёв Котов Крыл Кузнец Лапин Лебед Лис Макар Маслов Матве Мирон Мороз Назар Никит Орлов Осип Павл Петров Попов Прохор Ряб Савель Семён Серге Сидор Смирн Степан Тихон Увар Фёдор Фомин Фрол Харитон Цветк Черн Шаров Щукин Яковл'.split(' ').map(s=>/(ов|ев|ёв|ин)$/.test(s)?s:s+(/(ье|ве|ле|ге|де|ь)$/.test(s)?'ев':'ов'))
+fam=[...new Set(fam.concat('Аверин Агафонов Алексеев Алёшин Анисимов Андреев Антипов Астахов Афанасьев Баженов Басов Беляев Бессонов Бирюков Благовещенов Блохин Бородин Брагин Булатов Вагин Ведерников Виноградов Вишняков Власов Воробьёв Воронцов Волков Воронин Высоцков Гаврилов Герасимов Глазов Головин Гордеев Горюнов Грачёв Григорьев Гуляев Данилов Давыдов Демьянов Денисов Дмитриев Дорофеев Дубов Дьяков Елисеев Ермаков Ерофеев Ефимов Жданов Жуков Журавлёв Зайцев Звягин Златов Зубов Игнатьев Исаев Калашников Калинин Каменев Карасёв Касаткин Кириллов Киреев Князев Козырев Колесников Колосов Комаров Кондратьев Константинов Копылов Корнилов Коробов Костин Краснов Круглов Кудрявцев Куликов Кутузов Лазарев Ларионов Левин Леонов Логинов Лопатин Лукин Львов Малышев Мартынов Матросов Медведев Мельников Мещеряков Михайлов Молчанов Муравьёв Мясников Наумов Некрасов Нестеров Николаев Новиков Носов Одинцов Панов Пахомов Пестов Платонов Поляков Потапов Пушкарёв Рогов Романов Рыбаков Сазонов Савин Селиванов Серебряков Скворцов Соловьёв Стрелков Суханов Тарасов Тимофеев Титов Трофимов Филиппов Хохлов Чистяков Шестаков Шилов Широков Щербаков Юдин Яковлев'.split(' ')))]
 let first=['Иван Пётр Павел Фёдор Семён Григорий Савва Егор Лев Николай Илья Степан Борис Василий Алексей Михаил','Анна Мария Варвара Софья Вера Лидия Акулина Елена Евдокия Ольга Зоя Ксения Арина Дарья Наталья Анфиса'].map(s=>s.split(' ')),pat='Иван Петр Павл Фёдор Семён Степан Егорович Михайл Борис Архип Кузьмин Николаевич'.split(' ')
-for(let i=0;i<20000;i++){let f=i%2,j=Math.floor(i/2),p=pat[Math.floor(j/16/fam.length)],a=2+(j*23+Math.floor(j/11)*7)%77,d=(j*31+Math.floor(j/7))%4,r=j%14<4?j%4+1:0;if(d===0&&r===1)r=3
-let surname=fam[j%fam.length]+(f?'а':''),name=surname+' '+first[f][Math.floor(j/fam.length)%16]+' '+(p.endsWith('ич')?p.replace(/ич$/,f?'на':'ич'):p+(f?'овна':'ович'))
+for(let i=0;i<20000;i++){let f=i%2,j=Math.floor(i/2),p=pat[(Math.floor(j/16/fam.length)+j%fam.length*7+Math.floor(j/fam.length)%16)%pat.length],a=2+(j*23+Math.floor(j/11)*7)%77,d=(j*31+Math.floor(j/7))%4,r=j%14<4?j%4+1:0;if(d===0&&r===1)r=3
+let surname=fam[j%fam.length]+(f?'а':''),name=surname+' '+first[f][(Math.floor(j/fam.length)+j%fam.length)%16]+' '+(p.endsWith('ич')?p.replace(/ич$/,f?'на':'ич'):p+(f?'овна':'ович'))
 let job=a<15?(f?'дочь купца':'сын мастера'):(f?['швея','учительница','кухарка','прачка']:['купец','писарь','столяр','печатник'])[j%4]
 if(i<4){name=names[i].split(' ').reverse().join(' ');a=ages[i];job=jobs[i];d=0;r=1}
-if(i===4){name='Белов Алёшка';a=7;job='сын купца'}
+if(i===4){name='Белов Алёшка';d=0;a=7;job='сын купца'}
 db.push({i,name,a,d,r,job,band:i===1?2:i<4?1:0})}
 const norm=v=>v.toLowerCase().replaceAll('ё','е').replaceAll('ѣ','е').replaceAll('і','и').replaceAll('ъ','').trim()
-let all=db.slice().sort((a,b)=>a.name.localeCompare(b.name,'ru')),q='',page=0,mode=0,only=false,pen=false
+let all=db.slice().sort((a,b)=>a.d-b.d||a.name.localeCompare(b.name,'ru')),q='',page=0,mode=0,only=false,pen=false
 const test=(x,r)=>r[0]==0?x.a<r[1]:r[0]==1?x.a>r[1]:r[0]==2?x.d!=r[1]:r[0]==3?x.r!=r[1]:x.band!=r[1],out=x=>g.cuts.includes(x.i)||g.rules.some(r=>test(x,r))
-function jump(i){q='';only=false;page=Math.floor(all.indexOf(db[i])/capacity());book()}
+function jump(i){pen=false;q='';only=false;page=Math.floor(all.indexOf(db[i])/capacity());book();if(browser)document.querySelector('#pages [onclick="person('+i+')"]')?.scrollIntoView({block:'center'})}
 function capacity(){return mode===2?10:g.rows*g.cols*(mode===0?2:1)}
-function book(){pop('Книга имён　·　20 000', '<input id="query" placeholder="Поиск по имени" size="14" value="'+esc(q)+'" oninput="q=this.value;page=0;list()">'+B('Закладки','pins()')+B('Исключения','rules()')+B('Вид','formatBook()')+B(pen?'✓ Карандаш':'Карандаш','pen=!pen;book()',pen?'on':'')+B(only?'Показать всех':'Оставшиеся','only=!only;page=0;book()')+'<div id="nums"></div><div id="pages"></div>',true);list()}
-function list(){let a=all.filter(x=>(!only||!out(x))&&(!q||norm(q).split(/ +/).every(t=>norm(x.name).includes(t)))),n=capacity(),count=Math.max(1,Math.ceil(a.length/n));page=Math.max(0,Math.min(page,count-1));$('nums').innerHTML=B('‹','page--;list()')+' '+(page+1)+' / '+count+' '+B('›','page++;list()')+'　'+a.length+' записей '+(pen?' · коснитесь строки для зачёркивания':' · коснитесь имени для заметки')
+function book(){pop('Книга имён　·　20 000', '<input id="query" placeholder="Поиск по имени" size="14" value="'+esc(q)+'" oninput="q=this.value;page=0;list()">'+B('Закладки','pins()')+(g.step===8?B('Исключения','rules()'):'')+B('Вид','formatBook()')+(g.step===8?B(pen?'✓ Карандаш':'Карандаш','pen=!pen;book()',pen?'on':'')+B(only?'Показать всех':'Оставшиеся','only=!only;page=0;book()'):'')+'<div id="nums"></div><div id="pages"></div>',true);list()}
+function list(){let a=all.filter(x=>(!only||!out(x))&&(!q||norm(q).split(/ +/).every(t=>norm(x.name).includes(t)))),n=capacity(),count=Math.max(1,Math.ceil(a.length/n));page=Math.max(0,Math.min(page,count-1));$('nums').innerHTML=B('‹','page--;list()')+' '+(page+1)+' / '+count+' '+B('›','page++;list()')+'　'+a.length+' записей · '+(a[page*n]?districts[a[page*n].d]:'')+' '+(pen?' · коснитесь строки для зачёркивания':' · коснитесь имени для заметки')
 let root=$('pages');root.style.gridTemplateColumns='repeat('+(mode===2?1:g.cols*(mode===0?2:1))+',minmax(0,1fr))';root.style.gridTemplateRows='repeat('+(mode===2?Math.min(a.length,10):g.rows)+',auto)';root.style.gridAutoFlow='column';root.style.fontSize=mode===2?'1em':'clamp(13px,'+Math.min(3.2,46/g.rows)+'vh,24px)';if(mode)root.style.background='none'
 function fill(k){root.insertAdjacentHTML('beforeend',a.slice(k*n,k*n+n).map(x=>B(x.name+' <small>('+x.a+' · '+x.job+')</small>','person('+x.i+')',(out(x)?'cut ':'')+(x.i<5||g.pins.includes(x.i)?'lit':''))).join(''))}
 root.innerHTML='';fill(page);let wrap=root.parentNode;wrap.onscroll=null;if(mode===2){root.style.display='flex';root.style.flexDirection='column';let k=page;function more(){if(k<count-1&&wrap.scrollHeight-wrap.scrollTop<wrap.clientHeight+150)fill(++k)}wrap.onscroll=more;more()}else root.style.display='grid'}
 function toggle(arr,i){arr.includes(i)?arr.splice(arr.indexOf(i),1):arr.push(i);save()}
 function person(i){if(pen){toggle(g.cuts,i);list()}else card(i)}
-function pins(){pop('Закладки',B('К книге','book()')+'<p>В городе</p>'+[0,1,2,3,4].map(i=>line(db[i].name,'jump('+i+')')).join('')+'<p>Личные</p>'+g.pins.map(i=>line(db[i].name,'jump('+i+')')).join('')+'<p>Указатель</p>'+Array.from(new Set(all.map(x=>x.name[0]))).map(l=>B(l,'jump('+all.find(x=>x.name[0]===l).i+')')).join(''))}
+function pins(){pop('Закладки',B('Все 20 000 записей','book()')+note('Выберите знакомое имя. На развороте оно выделено цветом. Коснитесь строки, чтобы открыть запись.')+'<p>Знакомые</p>'+[0,1,2,3,4].map(i=>line(db[i].name,'jump('+i+')')).join('')+'<p>Личные</p>'+g.pins.map(i=>line(db[i].name,'jump('+i+')')).join('')+'<p>Указатель</p>'+Array.from(new Set(all.map(x=>x.name[0]))).map(l=>B(l,'jump('+all.find(x=>x.name[0]===l).i+')')).join(''))}
 function formatBook(){pop('Вид книги',['Разворот','Лист','Список по 10'].map((t,i)=>B(t,'mode='+i+';page=0;book()',mode===i?'on':'')).join('')+'<p>Столбцы <input type=range min=1 max=3 value="'+g.cols+'" oninput="g.cols=+this.value;page=0;save()"></p>Строки <input type=range min=5 max=20 value="'+g.rows+'" oninput="g.rows=+this.value;page=0;save()"><p>'+B('К книге','book()')+'</p>')}
 let levels=['Без отметки','Требует внимания','Под подозрением','Главный подозреваемый']
-function card(i){let x=db[i],m=g.marks[i]??={l:0,n:'',e:[]};pop('Запись № '+(i+1),'<h2>'+x.name+'</h2>'+x.a+' · '+x.job+' · '+districts[x.d]+(has(4)?' · Дежурство: '+duties[x.r]:'')+'<p>'+B('К книге','book()')+B(g.pins.includes(i)?'Снять закладку':'Заложить','toggle(g.pins,'+i+');card('+i+')')+B(g.cuts.includes(i)?'Стереть личную черту':'Вычеркнуть','toggle(g.cuts,'+i+');card('+i+')')+'</p>'+(g.rules.some(r=>test(x,r))?line('Исключён по группе. Проверить причины','rules()'):'')+'<select onchange="g.marks['+i+'].l=+this.value;save()">'+levels.map((l,k)=>'<option value="'+k+'" '+(m.l===k?'selected':'')+'>'+l+'</option>').join('')+'</select>'+B('Список','sus()')+'<textarea placeholder="Мои соображения" oninput="g.marks['+i+'].n=this.value;save()">'+esc(m.n)+'</textarea>'+B('Проверить версию','accuse('+i+')')+'<h3>Прикрепить к записи</h3>'+g.e.map(k=>line((m.e.includes(k)?'✓ ':'')+evidence[k][0],'toggle(g.marks['+i+'].e,'+k+');card('+i+')')).join(''))}
+function card(i){let x=db[i];if(g.step!==8)return pop('Городская книга','<h2>'+x.name+'</h2>'+x.a+' · '+x.job+' · '+districts[x.d]+'<p>'+B(g.pins.includes(i)?'Снять закладку':'Заложить','toggle(g.pins,'+i+');card('+i+')')+B('К закладкам','pins()')+B('К книге','book()')+'</p>');let m=g.marks[i]??={l:0,n:'',e:[]};pop('Запись № '+(i+1),'<h2>'+x.name+'</h2>'+x.a+' · '+x.job+' · '+districts[x.d]+(has(4)?' · Дежурство: '+duties[x.r]:'')+'<p>'+B('К книге','book()')+B(g.pins.includes(i)?'Снять закладку':'Заложить','toggle(g.pins,'+i+');card('+i+')')+B(g.cuts.includes(i)?'Стереть личную черту':'Вычеркнуть','toggle(g.cuts,'+i+');card('+i+')')+'</p>'+(g.rules.some(r=>test(x,r))?line('Исключён по группе. Проверить причины','rules()'):'')+'<select onchange="g.marks['+i+'].l=+this.value;save()">'+levels.map((l,k)=>'<option value="'+k+'" '+(m.l===k?'selected':'')+'>'+l+'</option>').join('')+'</select>'+B('Список','sus()')+'<textarea placeholder="Мои соображения" oninput="g.marks['+i+'].n=this.value;save()">'+esc(m.n)+'</textarea>'+B('Проверить версию','accuse('+i+')')+'<h3>Прикрепить к записи</h3>'+g.e.map(k=>line((m.e.includes(k)?'✓ ':'')+evidence[k][0],'toggle(g.marks['+i+'].e,'+k+');card('+i+')')).join(''))}
 function sus(){pop('Мои подозрения',B('К книге','book()')+B('К делу','dossier()')+'<p>Степень подозрения задаёте вы в записи жителя.</p>'+Object.keys(g.marks).filter(i=>g.marks[i].l).sort((a,b)=>g.marks[b].l-g.marks[a].l).map(i=>line(db[i].name+' · '+levels[g.marks[i].l],'card('+i+')')).join(''))}
 const bands=['Не осмотрена','Целая','Оборвана'];let draft=[0,30]
 function rules(){let options=['Младше','Старше','Все, кроме жителей части','Все, кроме дежурных указанной группы','Оставить по состоянию повязки'].slice(0,has(4)?(has(11)?5:4):3),k=draft[0],arr=k===2?districts:k===3?duties:bands,describe=([t,v])=>options[t]+' '+(t<2?v:(t===2?districts:t===3?duties:bands)[v]);pop('Основания исключения','<p>Выберите, кого вычеркнуть. Все решения можно отменить.</p><select onchange="draft=[+this.value,this.value<2?30:0];rules()">'+options.map((t,i)=>'<option value="'+i+'" '+(k===i?'selected':'')+'>'+t+'</option>').join('')+'</select>'+(k<2?'<input type=number min=1 max=100 value="'+draft[1]+'" oninput="draft[1]=+this.value;preview()">':'<select onchange="draft[1]=+this.value;preview()">'+arr.map((t,i)=>'<option value="'+i+'" '+(i===draft[1]?'selected':'')+'>'+t+'</option>').join('')+'</select>')+'<div id="preview"></div>'+B('К книге','page=0;book()')+'<hr>'+g.rules.map((r,j)=>line('Отменить · '+describe(r),'g.rules.splice('+j+',1);save();rules()')).join('')+B('Отменить личные зачёркивания ('+g.cuts.length+')','g.cuts=[];save();rules()'));preview()}
 function preview(){let n=db.filter(x=>!out(x)&&test(x,draft)).length;$('preview').innerHTML=n?B('Вычеркнуть ещё '+n,'g.rules.push(draft.slice());save();rules()','on'):'Новых исключений нет'}
-function accuse(i=-1){
+function accuse(i=-1){if(g.step!==8)return pins();
  if(i<0){pop('Выбор собеседника',B('Список подозреваемых','sus()')+B('Другой житель','book()')+names.map((n,j)=>line(n,'accuse('+j+')')).join(''));return}
  if(i<4&&!g.asks.includes(i))return ask(i)
  if(!has(4)||!has(3)){pop('Проверка версии','Надо выяснить, кто видел происшествие и как отличить дежурных от гостей.'+line('Вернуться к материалам','dossier()'));return}
@@ -302,7 +523,7 @@ const end=[
 ['Первое января','Памятник решили не открывать. Сани всё равно приехали.<p>Исправленный альбом к утру так и не вышел. На постамент положили уцелевший пробный лист. Старуха в коротком полушубке долго искала на нём одну строчку. Потом попросила карандаш и на обороте праздничного номера вывела крупно «Прасковья Лукина».</p>«Это которая кастрюлю принесла. Вы её пропустили».',3,-1],
 ['Утро','Климов вытащил из кармана огрызок карандаша. Потом ещё один. У него, как оказалось, на всякий случай было семь.<p>Алёшка держал край газеты, чтобы не завернулся от ветра. Женщина в одной варежке писала. Другой рукой она держала сына за капюшон.</p>Когда кончилась бумага, стали писать на обороте приглашений.<p>Лев оглянулся. Пётр Иванович стоял у него за плечом с чернильницей в руках.%reply%</p>«Ты диктуй, Лёвушка. Я нынче сам».',3,-1],
 ['Последний бал декабря','<p><i>Константина Ракитина никогда не существовало.</i></p><p><i>Но всё хорошее, что он сделал, было настоящим.</i></p>',3,-1]]
-function finale(){let [h,d,a,p]=end[g.step-9];d=d.replace('%reply%',(g.reply===1?' Из кармана торчало знакомое широкое перо.':g.reply===2?' Под мышкой он держал книгу. На этот раз принёс сам, без просьбы.':''));nav.innerHTML=B('Настройки','settings()');showArt(a,p);story.innerHTML='<small>Эпилог　·　'+(g.step-8)+' / 7</small><h2>'+h+'</h2>'+d+(g.step<15?line('Дальше','step('+(g.step+1)+')'):'<hr>'+esc(g.name)+' · собрано материалов: '+g.e.length+' · проверено алиби: '+g.asks.length+' · версий: '+g.attempts+line('Мой путь','recap()')+line('Ещё раз прочесть развязку','step(9)'))}
+function finale(){let [h,d,a,p]=end[g.step-9];d=d.replace('%reply%',(g.reply===1?' Из кармана торчало знакомое широкое перо.':g.reply===2?' Под мышкой он держал книгу. На этот раз принёс сам, без просьбы.':''));nav.innerHTML=B('Настройки','settings()');pageText(['print','salon','anna','print','dawn','dawn','dawn'][g.step-9],g.step===11?'L':'R',g.step===11?.72:.42,'<small>Эпилог　·　'+(g.step-8)+' / 7</small><h2>'+h+'</h2>'+d+(g.step<15?line('Дальше','step('+(g.step+1)+')'):'<hr>'+esc(g.name)+' · собрано материалов: '+g.e.length+' · проверено алиби: '+g.asks.length+' · версий: '+g.attempts+line('Мой путь','recap()')+line('Ещё раз прочесть развязку','step(9)')),[[.5,'Весь рисунок',()=>expand(true)]],'Эпилог')}
 function recap(){pop('Путь сыщика',summary()+'<hr>'+g.seen.map(k=>sites[k]).join(' › ')+'<p>Личная версия</p>'+esc(g.note||'Вы не оставляли записей.')+'<hr>'+summary()+g.e.map(i=>evidence[i][0]).join('<br>'))}
 document.addEventListener('pointerdown',()=>{if(g.vol&&music.paused)sound()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause()})
