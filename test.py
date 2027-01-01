@@ -15,7 +15,9 @@ with sync_playwright() as pw:
    p.wait_for_timeout(1450)
    p.screenshot(path='previews/%d_%s.jpg'%(w,k),quality=85)
    assert E('story.scrollWidth<=story.clientWidth+2 && head.getBoundingClientRect().right<=innerWidth+2')
-  def click(t):p.get_by_text(t,exact=True).first.click()
+  def click(t):
+   root=p.locator('#veil') if E('!!veil.innerHTML') else p
+   root.locator('button').filter(has_text=__import__('re').compile('^'+__import__('re').escape(t)+'$')).first.click()
   def first():p.locator('main button').first.click()
   def goto(n):p.locator('main button[onclick="chapter('+str(n)+')"]').click()
   print(w,E('new Set(db.map(x=>x.name)).size'),errors,flush=True)
