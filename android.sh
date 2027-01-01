@@ -9,6 +9,19 @@ for f in media/*.txt;do base64 -d "$f" > "assets/$(basename "$f" .txt)"; done
 sha256sum -c checksums
 mkdir -p res/drawable-nodpi
 mv assets/lantern.png res/drawable-nodpi/
+mkdir -p res/mipmap-nodpi res/mipmap-anydpi-v26 res/drawable
+cp res/drawable-nodpi/lantern.png res/mipmap-nodpi/game.png
+cat >res/drawable/evening.xml <<'BG'
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+ <gradient android:angle="270" android:startColor="#556079" android:centerColor="#c49563" android:endColor="#7b8698"/>
+</shape>
+BG
+cat >res/mipmap-anydpi-v26/game.xml <<'ICON'
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+ <background android:drawable="@drawable/evening"/>
+ <foreground><inset android:drawable="@drawable/lantern" android:inset="13%"/></foreground>
+</adaptive-icon>
+ICON
 aapt2 compile --dir res -o tmp/res.zip
 javac -source 8 -target 8 -classpath "$JAR" -d tmp/classes Main.java
 timeout 50s d8 --min-api 24 --lib "$JAR" --output tmp/dex tmp/classes/ru/december/lastball/Main.class
